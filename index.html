@@ -448,14 +448,14 @@
               </div>
             </div>
 
-            <!-- Mensaje Condicional para Mantenimiento -->
+            <!-- Nota informativa para Mantenimiento -->
             <div id="maintenance-notice-box" class="hidden p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 space-y-1">
               <div class="flex items-center gap-1.5 text-xs font-extrabold text-rose-700">
-                <span class="material-symbols-outlined text-[16px]">warning</span>
-                <span>Condición importante para Mantenimiento</span>
+                <span class="material-symbols-outlined text-[16px]">info</span>
+                <span>Nota — Servicio de Mantenimiento</span>
               </div>
               <p class="text-[11px] leading-relaxed text-rose-800">
-                <strong>No se hace mantenimiento de otra manicurista.</strong> Para agendar este servicio es obligatorio subir una <strong>foto de tus uñas actuales</strong> más abajo; de lo contrario, no podrás continuar.
+                No se realiza mantenimiento encima de trabajo de otra manicurista; en ese caso debes optar por un <strong>SISTEMA completo</strong>.
               </p>
             </div>
 
@@ -611,10 +611,10 @@
         <!-- ================= ADJUNTAR FOTO O VIDEO DEL DISEÑO ================= -->
         <section id="design-upload-section" class="bg-white/95 backdrop-blur-md rounded-2xl p-3.5 border border-pink-100 shadow-xs space-y-3 font-sans-alt transition-colors">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-slate-900" id="design-section-title">Foto o Video del Diseño (Opcional)</h3>
-            <span class="text-[10px] bg-pink-50 text-[#b3006b] px-2 py-0.5 rounded-full font-bold" id="design-requirement-badge">Referencia</span>
+            <h3 class="text-sm font-bold text-slate-900">Foto o Video del Diseño (Opcional)</h3>
+            <span class="text-[10px] bg-pink-50 text-[#b3006b] px-2 py-0.5 rounded-full font-bold">Referencia</span>
           </div>
-          <p class="text-xs text-slate-500" id="design-section-helper">¿Tienes una foto o video del diseño que deseas? Adjúntalo aquí para prepararlo con anticipación.</p>
+          <p class="text-xs text-slate-500">¿Tienes una foto o video del diseño que deseas? Adjúntalo aquí para prepararlo con anticipación.</p>
 
           <div class="space-y-2 pt-1">
             <div class="flex items-center gap-2">
@@ -808,53 +808,9 @@
     }
 
     function syncMaintenanceUI() {
-      const isMaint = isMaintenanceSelected();
       const noticeBox = document.getElementById("maintenance-notice-box");
-      const uploadSection = document.getElementById("design-upload-section");
-      const sectionTitle = document.getElementById("design-section-title");
-      const reqBadge = document.getElementById("design-requirement-badge");
-      const helperText = document.getElementById("design-section-helper");
-      const fileInput = document.getElementById("inp-diseno-file");
-      const labelText = document.getElementById("file-label-text");
-
       if (noticeBox) {
-        noticeBox.classList.toggle("hidden", !isMaint);
-      }
-
-      if (fileInput) {
-        fileInput.setAttribute("accept", isMaint ? "image/*" : "image/*,video/*");
-      }
-
-      if (isMaint && uploadedFileType === "video") {
-        removeDesignFile();
-      }
-
-      if (sectionTitle) {
-        sectionTitle.textContent = isMaint
-          ? "Foto de tus Uñas Actuales (Obligatoria)"
-          : "Foto o Video del Diseño (Opcional)";
-      }
-
-      if (reqBadge) {
-        reqBadge.textContent = isMaint ? "Obligatoria" : "Referencia";
-        reqBadge.className = isMaint
-          ? "text-[10px] bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full font-bold"
-          : "text-[10px] bg-pink-50 text-[#b3006b] px-2 py-0.5 rounded-full font-bold";
-      }
-
-      if (helperText) {
-        helperText.textContent = isMaint
-          ? "Recuerda: no se hace mantenimiento de otra manicurista. Sube una foto clara de tus uñas actuales para poder agendar."
-          : "¿Tienes una foto o video del diseño que deseas? Adjúntalo aquí para prepararlo con anticipación.";
-      }
-
-      if (labelText && !uploadedDesignDataUrl) {
-        labelText.textContent = isMaint ? "Subir Foto de tus Uñas..." : "Subir Foto o Video...";
-      }
-
-      if (uploadSection && (!isMaint || uploadedFileType === "image")) {
-        uploadSection.classList.remove("border-rose-400", "ring-2", "ring-rose-200");
-        uploadSection.classList.add("border-pink-100");
+        noticeBox.classList.toggle("hidden", !isMaintenanceSelected());
       }
     }
 
@@ -951,12 +907,6 @@
           return;
         }
 
-        if (isMaintenanceSelected() && !file.type.startsWith('image/')) {
-          showMiniNotification("Para Mantenimiento debes subir una foto (imagen) de tus uñas actuales.");
-          input.value = "";
-          return;
-        }
-
         if (file.type.startsWith('image/')) {
           const reader = new FileReader();
           reader.onload = function(e) {
@@ -988,7 +938,6 @@
               const videoPreview = document.getElementById('video-preview');
               const labelText = document.getElementById('file-label-text');
               const btnRemove = document.getElementById('btn-remove-file');
-              const uploadSection = document.getElementById('design-upload-section');
 
               previewContainer.classList.remove('hidden');
               btnRemove.classList.remove('hidden');
@@ -996,10 +945,6 @@
               imgPreview.classList.remove('hidden');
               videoPreview.classList.add('hidden');
               labelText.textContent = "Foto seleccionada ✓";
-              if (uploadSection) {
-                uploadSection.classList.remove("border-rose-400", "ring-2", "ring-rose-200");
-                uploadSection.classList.add("border-pink-100");
-              }
             };
             img.src = e.target.result;
           };
@@ -1036,9 +981,7 @@
       document.getElementById('btn-remove-file').classList.add('hidden');
       document.getElementById('img-preview').src = "";
       document.getElementById('video-preview').src = "";
-      document.getElementById('file-label-text').textContent = isMaintenanceSelected()
-        ? "Subir Foto de tus Uñas..."
-        : "Subir Foto o Video...";
+      document.getElementById('file-label-text').textContent = "Subir Foto o Video...";
     }
 
     async function obtenerTasaBCV() {
@@ -1429,17 +1372,6 @@
     async function confirmAppointment() {
       if (!selectedTime) {
         showMiniNotification('Por favor selecciona un horario disponible.');
-        return;
-      }
-
-      if (isMaintenanceSelected() && (!uploadedDesignDataUrl || uploadedFileType !== 'image')) {
-        const uploadSection = document.getElementById('design-upload-section');
-        if (uploadSection) {
-          uploadSection.classList.remove('border-pink-100');
-          uploadSection.classList.add('border-rose-400', 'ring-2', 'ring-rose-200');
-          uploadSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-        showMiniNotification('Para Mantenimiento no se atienden uñas de otra manicurista y es obligatorio subir una foto de tus uñas actuales.');
         return;
       }
 
