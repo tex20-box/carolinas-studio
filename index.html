@@ -12,8 +12,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="Carolina's"/>
-  <link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff79bd'/%3E%3Cstop offset='100%25' stop-color='%23b3006b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ccircle cx='90' cy='84' r='44' fill='none' stroke='%23ffffff' stroke-width='5' opacity='0.35'/%3E%3Ctext x='90' y='103' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif' font-size='56' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E"/>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff79bd'/%3E%3Cstop offset='100%25' stop-color='%23b3006b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ctext x='90' y='108' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif' font-size='60' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E"/>
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff79bd'/%3E%3Cstop offset='100%25' stop-color='%23b3006b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ccircle cx='90' cy='84' r='44' fill='none' stroke='%23ffffff' stroke-width='5' opacity='0.35'/%3E%3Ctext x='90' y='103' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif' font-size='56' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E"/>
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff79bd'/%3E%3Cstop offset='100%25' stop-color='%23b3006b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ctext x='90' y='108' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif' font-size='60' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E"/>
   
   <link href="https://fonts.googleapis.com" rel="preconnect"/>
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -151,7 +151,7 @@
 </head>
 <body class="bg-[#fff7fb] text-slate-800 antialiased min-h-screen relative flex flex-col items-center justify-start">
 
-  <!-- Notificación Flotante Superior -->
+  <!-- 1. Notificación Flotante Superior Dentro del Sitio -->
   <div class="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-sm transition-all duration-300 transform opacity-0 -translate-y-4 pointer-events-none" id="toast-modal">
     <div class="bg-slate-900/95 text-white backdrop-blur-md rounded-2xl p-4 shadow-xl border border-pink-500/40 flex items-start gap-3">
       <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#b3006b] to-pink-500 flex items-center justify-center shrink-0 shadow-sm mt-0.5">
@@ -169,7 +169,7 @@
     </div>
   </div>
 
-  <!-- Banner Flotante de Nueva Cita (al agendar o recibir en tiempo real) -->
+  <!-- 2. Banner Flotante de Nueva Cita Dentro del Sitio -->
   <button id="floating-booking-alert" type="button" onclick="openPendingAppointmentsFromAlert()" class="hidden fixed bottom-24 right-4 z-40 max-w-[270px] bg-gradient-to-r from-[#b3006b] to-pink-600 text-white rounded-2xl p-3 shadow-2xl border border-pink-300/60 flex items-center gap-2.5 text-left active:scale-95 transition-all cursor-pointer">
     <span class="relative flex h-3 w-3 shrink-0">
       <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-200 opacity-75"></span>
@@ -243,6 +243,10 @@
           <p class="text-[10px] font-bold text-[#b3006b]/80 tracking-wider uppercase font-sans-alt" id="header-subtitle">INICIO &amp; PORTAFOLIO</p>
         </div>
         <div class="flex items-center gap-2">
+          <button id="btn-enable-notifs" class="p-2 rounded-full bg-pink-100/70 text-[#b3006b] hover:bg-pink-200 active:scale-95 transition-all cursor-pointer" onclick="requestSystemNotifications(true)" type="button" title="Activar notificaciones en el ícono y navegador">
+            <span class="material-symbols-outlined text-[18px]" id="notif-bell-icon">notifications</span>
+          </button>
+
           <button class="p-2 rounded-full bg-pink-100/70 dark:bg-pink-900/40 text-[#b3006b] hover:bg-pink-200 active:scale-95 transition-all cursor-pointer" onclick="toggleDarkMode()" type="button" title="Cambiar Modo Oscuro / Claro">
             <span class="material-symbols-outlined text-[18px]" id="dark-mode-icon">dark_mode</span>
           </button>
@@ -715,7 +719,7 @@
         <button class="nav-tab-btn relative flex flex-col items-center justify-center gap-1 min-h-[44px] text-on-surface-variant hover:text-primary transition-colors active:scale-95 cursor-pointer" id="nav-btn-citas" onclick="switchTab('citas')" type="button">
           <span class="relative inline-flex items-center justify-center">
             <span class="material-symbols-outlined text-[22px]">lock</span>
-            <span id="pending-badge-count" class="hidden -top-1.5 -right-2.5 min-w-[17px] h-[17px] px-1 rounded-full bg-[#b3006b] text-white text-[10px] font-extrabold flex items-center justify-center shadow-xs">0</span>
+            <span id="pending-badge-count" class="hidden absolute -top-1.5 -right-2.5 min-w-[17px] h-[17px] px-1 rounded-full bg-[#b3006b] text-white text-[10px] font-extrabold flex items-center justify-center shadow-xs">0</span>
           </span>
           <span class="text-[11px] font-medium leading-none nav-text font-sans-alt">Mis Citas</span>
         </button>
@@ -729,7 +733,6 @@
     const SUPABASE_KEY = "sb_publishable_XR2hC2rItoyRhGuD6DMvQQ_vmgx1_2v";
     const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    let NUMERO_ESTUDIO = "584127335975"; 
     let TASA_BCV = 887.30;              
     let ADMIN_PIN = "Lasy27**";         
     
@@ -761,10 +764,18 @@
     let knownAppointmentIds = new Set();
     let initialAppointmentsLoaded = false;
 
+    function buildPinkIconDataUri(badgeCount = 0) {
+      const badgeSvg = badgeCount > 0
+        ? `<circle cx="144" cy="38" r="28" fill="#ef4444" stroke="#ffffff" stroke-width="5"/><text x="144" y="48" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="26" font-weight="bold">${badgeCount > 9 ? '9+' : badgeCount}</text>`
+        : '';
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#ff79bd'/><stop offset='100%' stop-color='#b3006b'/></linearGradient></defs><rect width='180' height='180' rx='40' fill='url(#g)'/><circle cx='90' cy='86' r='44' fill='none' stroke='#ffffff' stroke-width='5' opacity='0.35'/><text x='90' y='106' text-anchor='middle' fill='#ffffff' font-family='Arial, sans-serif' font-size='56' font-weight='bold'>C</text>${badgeSvg}</svg>`;
+      return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+    }
+
     function attachPinkManifest() {
       const manifestLink = document.getElementById("dynamic-manifest");
       if (!manifestLink) return;
-      const pinkIcon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff79bd'/%3E%3Cstop offset='100%25' stop-color='%23b3006b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='44' fill='url(%23g)'/%3E%3Ctext x='96' y='115' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif' font-size='64' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E";
+      const pinkIcon = buildPinkIconDataUri(0);
       const manifestObj = {
         name: "Carolina's Studio",
         short_name: "Carolina's",
@@ -773,15 +784,65 @@
         background_color: "#fff7fb",
         theme_color: "#b3006b",
         icons: [
-          { src: pinkIcon, sizes: "192x192", type: "image/svg+xml", purpose: "any" }
+          { src: pinkIcon, sizes: "192x192", type: "image/svg+xml", purpose: "any" },
+          { src: pinkIcon, sizes: "512x512", type: "image/svg+xml", purpose: "any" }
         ]
       };
       const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
       manifestLink.href = URL.createObjectURL(blob);
     }
 
+    async function requestSystemNotifications(manualClick = false) {
+      if (!("Notification" in window)) {
+        if (manualClick) showMiniNotification("Este navegador no soporta notificaciones nativas.");
+        return;
+      }
+      if (Notification.permission === "granted") {
+        updateBellButtonState();
+        if (manualClick) showMiniNotification("Notificaciones activas en el ícono y navegador 🔔");
+        return;
+      }
+      if (Notification.permission !== "denied") {
+        const perm = await Notification.requestPermission();
+        updateBellButtonState();
+        if (perm === "granted") {
+          showMiniNotification("¡Notificaciones activadas! Recibirás alertas dentro y fuera del sitio.");
+        } else if (manualClick) {
+          showMiniNotification("Permiso de notificaciones no concedido.");
+        }
+      } else if (manualClick) {
+        showMiniNotification("Activa las notificaciones desde los ajustes del navegador.");
+      }
+    }
+
+    function updateBellButtonState() {
+      const bellIcon = document.getElementById("notif-bell-icon");
+      if (!bellIcon || !("Notification" in window)) return;
+      bellIcon.textContent = Notification.permission === "granted" ? "notifications_active" : "notifications";
+    }
+
+    function triggerWebBookingNotification(apt) {
+      const title = "💅 Nueva Cita Agendada";
+      const body = `${apt.cliente} • ${apt.service} (${apt.date})`;
+      if ("Notification" in window && Notification.permission === "granted") {
+        try {
+          const n = new Notification(title, {
+            body: body,
+            icon: buildPinkIconDataUri(1),
+            badge: buildPinkIconDataUri(1),
+            tag: apt.id
+          });
+          n.onclick = () => {
+            window.focus();
+            switchTab('citas');
+          };
+        } catch (_) {}
+      }
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       attachPinkManifest();
+      updateBellButtonState();
 
       if (localStorage.getItem("carolinas_dark_mode") === "true") {
         document.body.classList.add("dark-mode");
@@ -804,6 +865,22 @@
         badge.textContent = pendingCount > 9 ? "9+" : String(pendingCount);
         badge.classList.toggle("hidden", pendingCount <= 0);
       }
+
+      const iconWithBadge = buildPinkIconDataUri(pendingCount);
+      const favicon = document.getElementById("dynamic-favicon");
+      if (favicon) {
+        favicon.href = iconWithBadge;
+      }
+
+      const appleIcon = document.getElementById("dynamic-apple-icon");
+      if (appleIcon) {
+        appleIcon.href = iconWithBadge;
+      }
+
+      document.title = pendingCount > 0
+        ? `(${pendingCount}) Carolina's Studio`
+        : "Carolina's Studio - Agendamiento & Portafolio";
+
       if ("setAppBadge" in navigator) {
         try {
           if (pendingCount > 0) navigator.setAppBadge(pendingCount);
@@ -1017,6 +1094,7 @@
             const first = brandNew[0];
             showFloatingBookingAlert(`${first.cliente} — ${first.service}`);
             showMiniNotification(`Nueva cita: ${first.cliente} (${first.date})`);
+            triggerWebBookingNotification(first);
           }
         }
         knownAppointmentIds = new Set(data.map(item => item.id));
@@ -1132,6 +1210,7 @@
       if (pinInput.value === ADMIN_PIN) {
         isAdminAuthenticated = true;
         localStorage.setItem("carolinas_admin_auth", "true");
+        requestSystemNotifications(false);
         showMiniNotification("¡Acceso concedido como Administradora!");
         pinInput.value = "";
         switchTab('citas');
@@ -1354,41 +1433,13 @@
       if (totalBsDisplay) totalBsDisplay.textContent = `${totalBs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs`;
     }
 
-    function buildStudioWhatsAppNotification(apt) {
-      const totalBs = (parseFloat(apt.total_usd || 0) * TASA_BCV).toLocaleString('es-VE', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      });
-      const mediaNote = apt.design_file
-        ? (apt.design_type === 'video' ? "🎥 Adjuntó un video de referencia en la app" : "🖼️ Adjuntó una foto de referencia en la app")
-        : "Sin archivo adjunto";
-
-      return (
-        `💅 *¡NUEVA CITA AGENDADA - CAROLINA'S STUDIO!* ✨\n\n` +
-        `👤 *Cliente:* ${apt.cliente}\n` +
-        `📱 *Teléfono:* ${apt.phone || 'No indicado'}\n` +
-        `✨ *Servicio:* ${apt.service} (${apt.duration_min} min)\n` +
-        `📍 *Modalidad:* ${apt.modality}\n` +
-        `📅 *Fecha y Hora:* ${apt.date}\n` +
-        `💳 *Método de pago:* ${apt.payment}\n` +
-        `💵 *Total:* $${parseFloat(apt.total_usd || 0).toFixed(2)} (${totalBs} Bs)\n` +
-        `📎 *Diseño:* ${mediaNote}\n\n` +
-        `Revisa el *Panel Administrador* en la app para aceptar o rechazar la cita.`
-      );
-    }
-
-    function openStudioWhatsApp(message) {
-      if (!NUMERO_ESTUDIO) return;
-      const cleanStudioPhone = NUMERO_ESTUDIO.replace(/[^0-9]/g, '');
-      const whatsappUrl = `https://api.whatsapp.com/send?phone=${cleanStudioPhone}&text=${encodeURIComponent(message)}`;
-      window.open(whatsappUrl, '_blank');
-    }
-
     async function confirmAppointment() {
       if (!selectedTime) {
         showMiniNotification('Por favor selecciona un horario disponible.');
         return;
       }
+
+      await requestSystemNotifications(false);
 
       const btn = document.getElementById("btn-confirmar-cita");
       const btnText = document.getElementById("btn-confirmar-text");
@@ -1433,9 +1484,8 @@
         appointmentsDatabase.unshift(newAppointment);
         updatePendingBadge();
         showFloatingBookingAlert(`${newAppointment.cliente} — ${newAppointment.service}`);
-        const waMessage = buildStudioWhatsAppNotification(newAppointment);
-        showMiniNotification(`¡Cita agendada para ${newAppointment.cliente}! Notificando a Carolina...`);
-        openStudioWhatsApp(waMessage);
+        triggerWebBookingNotification(newAppointment);
+        showMiniNotification(`¡Cita agendada para ${newAppointment.cliente}! Alertas activadas dentro y fuera del sitio.`);
         setTimeout(() => switchTab('inicio'), 1200);
       } else {
         console.error("Error al guardar en Supabase:", error);
@@ -1530,16 +1580,16 @@
             <div class="flex flex-col gap-2 pt-1">
               ${apt.status === 'pendiente' ? `
                 <div class="grid grid-cols-2 gap-2">
-                  <button class="py-2 px-3 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center justify-center gap-1 active:scale-95 transition-transform cursor-pointer hover:bg-emerald-700" onclick="updateAppointmentStatus('${apt.id}', 'confirmada', '${apt.phone}', '${apt.cliente}', '${apt.date}', '${apt.service}')">
+                  <button class="py-2 px-3 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center justify-center gap-1 active:scale-95 transition-transform cursor-pointer hover:bg-emerald-700" onclick="updateAppointmentStatus('${apt.id}', 'confirmada')">
                     Aceptar ✅
                   </button>
-                  <button class="py-2 px-3 rounded-xl bg-rose-600 text-white text-xs font-bold flex items-center justify-center gap-1 active:scale-95 transition-transform cursor-pointer hover:bg-rose-700" onclick="updateAppointmentStatus('${apt.id}', 'rechazada', '${apt.phone}', '${apt.cliente}', '${apt.date}', '${apt.service}')">
+                  <button class="py-2 px-3 rounded-xl bg-rose-600 text-white text-xs font-bold flex items-center justify-center gap-1 active:scale-95 transition-transform cursor-pointer hover:bg-rose-700" onclick="updateAppointmentStatus('${apt.id}', 'rechazada')">
                     Rechazar ❌
                   </button>
                 </div>
               ` : ''}
               ${apt.status === 'confirmada' ? `
-                <button class="py-2 px-3 rounded-xl bg-indigo-600 text-white text-xs font-bold flex items-center justify-center gap-1 active:scale-95 transition-transform cursor-pointer hover:bg-indigo-700" onclick="updateAppointmentStatus('${apt.id}', 'completada', '${apt.phone}', '${apt.cliente}', '${apt.date}', '${apt.service}')">
+                <button class="py-2 px-3 rounded-xl bg-indigo-600 text-white text-xs font-bold flex items-center justify-center gap-1 active:scale-95 transition-transform cursor-pointer hover:bg-indigo-700" onclick="updateAppointmentStatus('${apt.id}', 'completada')">
                   Marcar Completada ✅
                 </button>
               ` : ''}
@@ -1553,7 +1603,7 @@
       });
     }
 
-    async function updateAppointmentStatus(id, newStatus, phone, cliente, date, service) {
+    async function updateAppointmentStatus(id, newStatus) {
       const { error } = await _supabase
         .from('citas')
         .update({ status: newStatus })
@@ -1561,23 +1611,7 @@
 
       if (!error) {
         showMiniNotification(`Cita actualizada a: ${newStatus}`);
-
-        let msg = "";
-        if (newStatus === 'confirmada') {
-          msg = `¡Hola ${cliente}! ✨ Tu cita para *${service}* el día *${date}* en Carolina's Studio ha sido *CONFIRMADA*. ¡Te esperamos! 💅`;
-        } else if (newStatus === 'rechazada') {
-          msg = `Hola ${cliente}. Lamentablemente no tenemos disponibilidad para tu cita de *${service}* el *${date}*. Por favor intenta agendar en otro horario.`;
-        } else if (newStatus === 'completada') {
-          msg = `¡Hola ${cliente}! Gracias por visitar Carolina's Studio hoy. Esperamos que hayas amado tu servicio de *${service}*. ¡Hasta la próxima! ✨`;
-        }
-
-        if (msg && phone && phone !== 'N/A') {
-          const cleanPhone = phone.replace(/[^0-9]/g, '');
-          const formattedPhone = cleanPhone.startsWith('58') ? cleanPhone : '58' + cleanPhone;
-          setTimeout(() => {
-            window.open(`https://api.whatsapp.com/send?phone=${formattedPhone}&text=${encodeURIComponent(msg)}`, '_blank');
-          }, 600);
-        }
+        await fetchAppointmentsFromSupabase();
       } else {
         showMiniNotification('Error al actualizar el estado en Supabase.');
       }
@@ -1587,6 +1621,7 @@
       const { error } = await _supabase.from('citas').delete().eq('id', id);
       if (!error) {
         showMiniNotification('Registro eliminado y horario liberado.');
+        await fetchAppointmentsFromSupabase();
       }
     }
 
