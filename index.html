@@ -5,12 +5,15 @@
   <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
   <title>Carolina's Studio - Agendamiento &amp; Portafolio</title>
   
-  <!-- Configuración PWA / Modo App Móvil -->
-  <link rel="manifest" href="manifest.json"/>
+  <!-- Configuración PWA / Ícono Rosado Garantizado -->
+  <link id="dynamic-manifest" rel="manifest" href=""/>
   <meta name="theme-color" content="#b3006b"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="Carolina's"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff79bd'/%3E%3Cstop offset='100%25' stop-color='%23b3006b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ccircle cx='90' cy='84' r='44' fill='none' stroke='%23ffffff' stroke-width='5' opacity='0.35'/%3E%3Ctext x='90' y='103' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif' font-size='56' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E"/>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff79bd'/%3E%3Cstop offset='100%25' stop-color='%23b3006b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ctext x='90' y='108' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif' font-size='60' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E"/>
   
   <link href="https://fonts.googleapis.com" rel="preconnect"/>
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -107,7 +110,6 @@
       padding-bottom: max(env(safe-area-inset-bottom, 0px), 16px);
     }
 
-    /* ESTILOS MODO OSCURO SUTIL */
     body.dark-mode {
       --bg-main: #120d14;
       --text-main: #f3e8f6;
@@ -149,17 +151,17 @@
 </head>
 <body class="bg-[#fff7fb] text-slate-800 antialiased min-h-screen relative flex flex-col items-center justify-start">
 
-  <!-- Toast Modal -->
+  <!-- Notificación Flotante Superior -->
   <div class="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-sm transition-all duration-300 transform opacity-0 -translate-y-4 pointer-events-none" id="toast-modal">
-    <div class="bg-slate-900/95 text-white backdrop-blur-md rounded-2xl p-4 shadow-xl border border-pink-500/30 flex items-start gap-3">
+    <div class="bg-slate-900/95 text-white backdrop-blur-md rounded-2xl p-4 shadow-xl border border-pink-500/40 flex items-start gap-3">
       <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#b3006b] to-pink-500 flex items-center justify-center shrink-0 shadow-sm mt-0.5">
         <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24">
           <path d="M20 6L9 17l-5-5"></path>
         </svg>
       </div>
       <div class="flex-1">
-        <h4 class="text-xs font-bold text-white tracking-wide uppercase font-sans-alt" id="toast-title">Notificación</h4>
-        <p class="text-xs text-pink-100 font-sans-alt mt-0.5 leading-snug" id="toast-message">Detalle de la acción realizada.</p>
+        <h4 class="text-xs font-bold text-pink-300 tracking-wide uppercase font-sans-alt" id="toast-title">Notificación</h4>
+        <p class="text-xs text-white font-sans-alt mt-0.5 leading-snug" id="toast-message">Detalle de la acción realizada.</p>
       </div>
       <button class="text-slate-400 hover:text-white p-1" onclick="hideToast()" type="button">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg>
@@ -167,10 +169,21 @@
     </div>
   </div>
 
+  <!-- Banner Flotante de Nueva Cita (al agendar o recibir en tiempo real) -->
+  <button id="floating-booking-alert" type="button" onclick="openPendingAppointmentsFromAlert()" class="hidden fixed bottom-24 right-4 z-40 max-w-[270px] bg-gradient-to-r from-[#b3006b] to-pink-600 text-white rounded-2xl p-3 shadow-2xl border border-pink-300/60 flex items-center gap-2.5 text-left active:scale-95 transition-all cursor-pointer">
+    <span class="relative flex h-3 w-3 shrink-0">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-200 opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
+    </span>
+    <div class="min-w-0">
+      <span class="text-[10px] font-extrabold uppercase tracking-wider text-pink-100 block">Nueva cita registrada</span>
+      <span id="floating-alert-text" class="text-xs font-bold leading-tight block truncate">Revisa Mis Citas</span>
+    </div>
+  </button>
+
   <!-- ================= MODAL DE ZOOM PARA DISEÑO DE CITA ================= -->
   <div id="design-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden flex flex-col items-center justify-center p-4">
     <div class="relative w-full max-w-lg bg-slate-900 rounded-3xl overflow-hidden border border-pink-500/30 shadow-2xl flex flex-col max-h-[90vh]">
-      <!-- Header Modal -->
       <div class="flex items-center justify-between px-4 py-3 bg-slate-950 border-b border-slate-800">
         <h3 class="text-sm font-bold text-white flex items-center gap-2">
           <span class="material-symbols-outlined text-[18px] text-[#b3006b]">image</span> Diseño de Referencia
@@ -180,13 +193,11 @@
         </button>
       </div>
 
-      <!-- Contenedor con Zoom y Scroll -->
       <div class="relative flex-1 overflow-auto p-4 flex items-center justify-center bg-black/50 select-none min-h-[300px]" id="modal-media-scroll-box">
         <img id="modal-img-preview" src="" alt="Diseño Ampliado" class="max-w-full max-h-[70vh] object-contain transition-transform duration-200 cursor-zoom-in origin-center" onclick="toggleImageZoom(this)"/>
         <video id="modal-video-preview" controls class="hidden max-w-full max-h-[70vh] object-contain"></video>
       </div>
 
-      <!-- Footer Controles de Zoom -->
       <div class="flex items-center justify-between px-4 py-3 bg-slate-950 border-t border-slate-800 text-xs text-slate-400">
         <span>Haz clic en la imagen o usa los botones para hacer zoom</span>
         <div class="flex items-center gap-2">
@@ -197,7 +208,6 @@
       </div>
     </div>
   </div>
-  <!-- ===================================================================== -->
 
   <!-- ================= MODAL PARA BLOQUEAR DÍA COMPLETO ==================== -->
   <div id="block-day-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex flex-col items-center justify-center p-4 font-sans-alt">
@@ -221,7 +231,6 @@
       </div>
     </div>
   </div>
-  <!-- ===================================================================== -->
 
   <!-- Contenedor App Móvil -->
   <div class="w-full max-w-md mx-auto min-h-screen relative pb-24 flex flex-col">
@@ -234,12 +243,10 @@
           <p class="text-[10px] font-bold text-[#b3006b]/80 tracking-wider uppercase font-sans-alt" id="header-subtitle">INICIO &amp; PORTAFOLIO</p>
         </div>
         <div class="flex items-center gap-2">
-          <!-- Botón Modo Oscuro Sutil -->
           <button class="p-2 rounded-full bg-pink-100/70 dark:bg-pink-900/40 text-[#b3006b] hover:bg-pink-200 active:scale-95 transition-all cursor-pointer" onclick="toggleDarkMode()" type="button" title="Cambiar Modo Oscuro / Claro">
             <span class="material-symbols-outlined text-[18px]" id="dark-mode-icon">dark_mode</span>
           </button>
 
-          <!-- Indicador Tasa BCV (Solo lectura en vista pública; ajuste en Panel Admin) -->
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200/70 text-amber-900 shadow-xs text-xs font-semibold select-none" title="Tasa BCV gestionada desde el Panel Administrador">
             <svg class="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0" viewBox="0 0 24 24">
               <circle cx="12" cy="12" fill="#fef3c7" r="9" stroke="currentColor" stroke-width="1.5"></circle>
@@ -250,7 +257,6 @@
         </div>
       </div>
       
-      <!-- Ubicación y Modo -->
       <div class="flex items-center justify-between mt-2">
         <div class="flex items-center gap-1 text-[11px] text-slate-600 font-sans-alt font-medium">
           <span class="text-[#b3006b]">📍</span>
@@ -264,8 +270,6 @@
 
     <!-- ================= PESTAÑA 1: INICIO & PORTAFOLIO ================= -->
     <div id="tab-inicio" class="tab-content block w-full px-4 pt-4 space-y-4 font-sans-alt">
-      
-      <!-- 1. Tarjeta Grande de Bienvenida -->
       <section class="w-full bg-white rounded-3xl p-4 border border-pink-100 shadow-xs space-y-3">
         <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-pink-50 border border-pink-100 text-[10px] font-bold text-[#b3006b] tracking-wider uppercase">
           <span>✨ NAIL BAR &amp; CHIC BEAUTY</span>
@@ -294,7 +298,6 @@
         </div>
       </section>
 
-      <!-- 2. Tarjeta Amor por los Detalles -->
       <section class="w-full bg-white rounded-3xl p-4 border border-pink-100 shadow-xs flex items-start gap-3">
         <div class="w-10 h-10 rounded-2xl bg-[#b3006b] text-white flex items-center justify-center shrink-0 shadow-xs mt-0.5">
           <span class="material-symbols-outlined text-[20px]">brush</span>
@@ -312,7 +315,6 @@
         </div>
       </section>
 
-      <!-- 3. Portafolio Exclusivo -->
       <section class="space-y-3 pt-1">
         <div>
           <span class="text-[10px] font-bold text-[#b3006b] tracking-wider uppercase flex items-center gap-1">
@@ -322,7 +324,6 @@
         </div>
 
         <div class="grid grid-cols-2 gap-3">
-          <!-- 1. Retiro -->
           <div class="bg-white rounded-2xl border border-pink-100 overflow-hidden shadow-xs space-y-2 pb-2.5 transition-transform hover:-translate-y-1 duration-200">
             <div class="relative h-36 bg-slate-100 overflow-hidden">
               <img src="retiro.jpg" alt="Retiro" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"/>
@@ -334,7 +335,6 @@
             </div>
           </div>
 
-          <!-- 2. Semipermanente -->
           <div class="bg-white rounded-2xl border border-pink-100 overflow-hidden shadow-xs space-y-2 pb-2.5 transition-transform hover:-translate-y-1 duration-200">
             <div class="relative h-36 bg-slate-100 overflow-hidden">
               <img src="semipermanente.jpg" alt="Semipermanente" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"/>
@@ -346,7 +346,6 @@
             </div>
           </div>
 
-          <!-- 3. Mantenimiento -->
           <div class="bg-white rounded-2xl border border-pink-100 overflow-hidden shadow-xs space-y-2 pb-2.5 transition-transform hover:-translate-y-1 duration-200">
             <div class="relative h-36 bg-slate-100 overflow-hidden">
               <img src="mantenimiento.jpeg" alt="Mantenimiento" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"/>
@@ -358,7 +357,6 @@
             </div>
           </div>
 
-          <!-- 4. Nivelación -->
           <div class="bg-white rounded-2xl border border-pink-100 overflow-hidden shadow-xs space-y-2 pb-2.5 transition-transform hover:-translate-y-1 duration-200">
             <div class="relative h-36 bg-slate-100 overflow-hidden">
               <img src="nivelacion.jpg" alt="Nivelación" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"/>
@@ -370,7 +368,6 @@
             </div>
           </div>
 
-          <!-- 5. Jelly Tips -->
           <div class="bg-white rounded-2xl border border-pink-100 overflow-hidden shadow-xs space-y-2 pb-2.5 col-span-2 transition-transform hover:-translate-y-1 duration-200">
             <div class="relative h-44 bg-slate-100 overflow-hidden">
               <img src="jelly.jpeg" alt="Jelly Tips" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"/>
@@ -383,7 +380,6 @@
           </div>
         </div>
       </section>
-
     </div>
 
     <!-- ================= PESTAÑA 2: AGENDAR ================= -->
@@ -401,7 +397,6 @@
           </div>
         </div>
 
-        <!-- 1. Selección de Servicio con Duraciones -->
         <section class="space-y-2">
           <div class="flex items-center justify-between px-1">
             <h3 class="text-sm font-bold text-slate-900">1. Selecciona tu Servicio</h3>
@@ -448,7 +443,6 @@
               </div>
             </div>
 
-            <!-- Nota informativa para Mantenimiento -->
             <div id="maintenance-notice-box" class="hidden p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 space-y-1">
               <div class="flex items-center gap-1.5 text-xs font-extrabold text-rose-700">
                 <span class="material-symbols-outlined text-[16px]">info</span>
@@ -487,7 +481,6 @@
           </div>
         </section>
 
-        <!-- 2. Modalidad de Atención -->
         <section class="bg-white/95 backdrop-blur-md rounded-2xl p-3.5 border border-pink-100 shadow-xs space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-bold text-slate-900">2. Modalidad de Atención</h3>
@@ -505,7 +498,6 @@
           </div>
         </section>
 
-        <!-- 3. Calendario & Horarios -->
         <section class="bg-white/95 backdrop-blur-md rounded-2xl p-3.5 border border-pink-100 shadow-xs space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-bold text-slate-900">3. Calendario &amp; Fecha</h3>
@@ -529,13 +521,10 @@
               <span class="text-xs text-slate-500 font-sans-alt block" id="turnos-heading">Horarios disponibles:</span>
               <span class="text-[10px] font-bold text-[#b3006b]" id="service-duration-badge">Duración: 90 min</span>
             </div>
-            <div class="grid grid-cols-3 gap-2" id="time-slots-container">
-              <!-- Se calculan dinámicamente -->
-            </div>
+            <div class="grid grid-cols-3 gap-2" id="time-slots-container"></div>
           </div>
         </section>
 
-        <!-- 4. Tus Datos (Con Formato Automático de Teléfono) -->
         <section class="bg-white/95 backdrop-blur-md rounded-2xl p-3.5 border border-pink-100 shadow-xs space-y-3">
           <h3 class="text-sm font-bold text-slate-900">4. Datos del Cliente</h3>
           <div class="grid grid-cols-2 gap-2 font-sans-alt">
@@ -555,7 +544,6 @@
           </div>
         </section>
 
-        <!-- 5. Método de Pago -->
         <section class="bg-white/95 backdrop-blur-md rounded-2xl p-3.5 border border-pink-100 shadow-xs space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-bold text-slate-900">5. Método de Pago</h3>
@@ -577,7 +565,6 @@
           </div>
         </section>
 
-        <!-- 6. Resumen Final -->
         <section class="bg-white rounded-2xl p-3.5 border border-pink-100 shadow-xs space-y-2.5">
           <h3 class="text-sm font-bold text-slate-900">6. Resumen de Reserva</h3>
           <div class="space-y-1.5 pt-1 text-xs font-sans-alt">
@@ -608,7 +595,6 @@
           </div>
         </section>
 
-        <!-- ================= ADJUNTAR FOTO O VIDEO DEL DISEÑO ================= -->
         <section id="design-upload-section" class="bg-white/95 backdrop-blur-md rounded-2xl p-3.5 border border-pink-100 shadow-xs space-y-3 font-sans-alt transition-colors">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-bold text-slate-900">Foto o Video del Diseño (Opcional)</h3>
@@ -628,26 +614,21 @@
               </button>
             </div>
 
-            <!-- Previsualización Dinámica -->
             <div id="file-preview-container" class="hidden mt-3 relative w-full h-40 rounded-xl overflow-hidden border border-pink-200 bg-slate-900 flex items-center justify-center">
               <img id="img-preview" src="" alt="Diseño cliente" class="hidden w-full h-full object-cover">
               <video id="video-preview" controls class="hidden w-full h-full object-contain"></video>
             </div>
           </div>
         </section>
-        <!-- ========================================================================= -->
 
-        <!-- Botón de Confirmación con Estado de Carga -->
         <button id="btn-confirmar-cita" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#b3006b] via-pink-600 to-[#db1b86] text-white font-bold text-sm shadow-md active:scale-[0.96] transition-all flex items-center justify-center gap-2 cursor-pointer hover:opacity-95" onclick="confirmAppointment()" type="button">
           <span id="btn-confirmar-text">Confirmar Cita 💅</span>
         </button>
       </main>
     </div>
 
-    <!-- ================= PESTAÑA 3: MIS CITAS (Con KPIs, Filtros, Login y Modo Oscuro) ================= -->
+    <!-- ================= PESTAÑA 3: MIS CITAS ================= -->
     <div id="tab-citas" class="tab-content hidden w-full px-4 pt-3.5 space-y-4 font-sans-alt">
-      
-      <!-- Pantalla de Login Visual -->
       <div id="admin-login-screen" class="w-full bg-white rounded-3xl p-6 border border-pink-100 shadow-sm space-y-4 text-center mt-6">
         <div class="w-14 h-14 bg-pink-50 text-[#b3006b] rounded-2xl mx-auto flex items-center justify-center shadow-xs">
           <span class="material-symbols-outlined text-[28px]">lock</span>
@@ -666,17 +647,13 @@
         </div>
       </div>
 
-      <!-- Contenido Protegido del Panel Admin -->
       <main class="w-full flex-col gap-4 hidden" id="admin-panel-content">
-        
-        <!-- Botón de Cerrar Sesión Admin -->
         <div class="flex justify-end">
           <button onclick="handleAdminLogout()" class="text-xs font-bold text-rose-600 hover:text-rose-800 bg-rose-50 border border-rose-200 px-3 py-1 rounded-full flex items-center gap-1 cursor-pointer">
             <span class="material-symbols-outlined text-[14px]">logout</span> Cerrar Sesión Admin
           </button>
         </div>
 
-        <!-- 1. Tarjetas de Indicadores Rápidos (KPIs) -->
         <div class="grid grid-cols-3 gap-2">
           <div class="bg-white border border-pink-100 rounded-2xl p-3 text-center shadow-xs">
             <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Pendientes</span>
@@ -692,7 +669,6 @@
           </div>
         </div>
 
-        <!-- Panel de Acciones y Filtros Rápidos -->
         <div class="bg-white border border-pink-100 rounded-2xl p-3.5 shadow-xs space-y-3">
           <div class="flex items-center justify-between">
             <div>
@@ -701,7 +677,6 @@
             </div>
           </div>
 
-          <!-- Botones de Filtro Rápido -->
           <div class="flex items-center gap-1 overflow-x-auto pt-1 pb-1" id="filter-buttons-container">
             <button onclick="setAppointmentsFilter('todas', this)" class="filter-btn px-3 py-1 rounded-full text-xs font-bold bg-[#b3006b] text-white shrink-0 cursor-pointer">Todas</button>
             <button onclick="setAppointmentsFilter('pendiente', this)" class="filter-btn px-3 py-1 rounded-full text-xs font-bold bg-pink-50 text-slate-600 border border-pink-200 shrink-0 cursor-pointer">Pendientes</button>
@@ -726,7 +701,7 @@
       </main>
     </div>
 
-    <!-- Navegación Inferior -->
+    <!-- Navegación Inferior con Badge Flotante -->
     <nav class="fixed bottom-0 inset-x-0 z-40 pb-safe bg-white/95 backdrop-blur-xl border-t border-pink-100 shadow-lg transition-colors">
       <div class="grid grid-cols-3 items-center h-16 px-4 max-w-md mx-auto w-full" id="bottom-navbar">
         <button class="nav-tab-btn flex flex-col items-center justify-center gap-1 min-h-[44px] text-primary transition-colors active:scale-95 cursor-pointer" id="nav-btn-inicio" onclick="switchTab('inicio')" type="button">
@@ -737,8 +712,11 @@
           <span class="material-symbols-outlined text-[20px]">calendar_add_on</span>
           <span class="text-[11px] font-medium leading-none nav-text font-sans-alt">Agendar</span>
         </button>
-        <button class="nav-tab-btn flex flex-col items-center justify-center gap-1 min-h-[44px] text-on-surface-variant hover:text-primary transition-colors active:scale-95 cursor-pointer" id="nav-btn-citas" onclick="switchTab('citas')" type="button">
-          <span class="material-symbols-outlined text-[22px]">lock</span>
+        <button class="nav-tab-btn relative flex flex-col items-center justify-center gap-1 min-h-[44px] text-on-surface-variant hover:text-primary transition-colors active:scale-95 cursor-pointer" id="nav-btn-citas" onclick="switchTab('citas')" type="button">
+          <span class="relative inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]">lock</span>
+            <span id="pending-badge-count" class="hidden -top-1.5 -right-2.5 min-w-[17px] h-[17px] px-1 rounded-full bg-[#b3006b] text-white text-[10px] font-extrabold flex items-center justify-center shadow-xs">0</span>
+          </span>
           <span class="text-[11px] font-medium leading-none nav-text font-sans-alt">Mis Citas</span>
         </button>
       </div>
@@ -746,20 +724,15 @@
 
   </div>
 
-  <!-- JAVASCRIPT CON FUNCIONALIDAD DE MODAL, ZOOM, BLOQUEO DE DÍAS Y NOTIFICACIÓN WHATSAPP -->
   <script>
-    // ==========================================
-    // CONFIGURACIÓN DE SUPABASE
-    // ==========================================
     const SUPABASE_URL = "https://ecpfdrxzddznwccvylgb.supabase.co";
     const SUPABASE_KEY = "sb_publishable_XR2hC2rItoyRhGuD6DMvQQ_vmgx1_2v";
     const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     let NUMERO_ESTUDIO = "584127335975"; 
     let TASA_BCV = 887.30;              
-    let ADMIN_PIN = "Lasy27**";         // Clave de Administrador
+    let ADMIN_PIN = "Lasy27**";         
     
-    // PERSISTENCIA DE SESIÓN
     let isAdminAuthenticated = localStorage.getItem("carolinas_admin_auth") === "true";
 
     let toastTimer = null;
@@ -771,9 +744,7 @@
     let currentFilterStatus = "todas";
 
     let uploadedDesignDataUrl = null;
-    let uploadedFileType = null; // 'image' o 'video'
-
-    // Estado del Zoom en el Modal
+    let uploadedFileType = null;
     let currentScale = 1.0;
 
     const monthYears = [
@@ -787,8 +758,31 @@
     let selectedDate = "15 de Oct, 2026";
 
     let appointmentsDatabase = [];
+    let knownAppointmentIds = new Set();
+    let initialAppointmentsLoaded = false;
+
+    function attachPinkManifest() {
+      const manifestLink = document.getElementById("dynamic-manifest");
+      if (!manifestLink) return;
+      const pinkIcon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff79bd'/%3E%3Cstop offset='100%25' stop-color='%23b3006b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='44' fill='url(%23g)'/%3E%3Ctext x='96' y='115' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif' font-size='64' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E";
+      const manifestObj = {
+        name: "Carolina's Studio",
+        short_name: "Carolina's",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#fff7fb",
+        theme_color: "#b3006b",
+        icons: [
+          { src: pinkIcon, sizes: "192x192", type: "image/svg+xml", purpose: "any" }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+      manifestLink.href = URL.createObjectURL(blob);
+    }
 
     document.addEventListener("DOMContentLoaded", () => {
+      attachPinkManifest();
+
       if (localStorage.getItem("carolinas_dark_mode") === "true") {
         document.body.classList.add("dark-mode");
         const icon = document.getElementById("dark-mode-icon");
@@ -802,6 +796,35 @@
       fetchAppointmentsFromSupabase();
       subscribeToRealtime();
     });
+
+    function updatePendingBadge() {
+      const pendingCount = appointmentsDatabase.filter(a => a.status === 'pendiente').length;
+      const badge = document.getElementById("pending-badge-count");
+      if (badge) {
+        badge.textContent = pendingCount > 9 ? "9+" : String(pendingCount);
+        badge.classList.toggle("hidden", pendingCount <= 0);
+      }
+      if ("setAppBadge" in navigator) {
+        try {
+          if (pendingCount > 0) navigator.setAppBadge(pendingCount);
+          else navigator.clearAppBadge();
+        } catch (_) {}
+      }
+    }
+
+    function showFloatingBookingAlert(summaryText) {
+      const alertBtn = document.getElementById("floating-booking-alert");
+      const alertText = document.getElementById("floating-alert-text");
+      if (!alertBtn || !alertText) return;
+      alertText.textContent = summaryText;
+      alertBtn.classList.remove("hidden");
+    }
+
+    function openPendingAppointmentsFromAlert() {
+      const alertBtn = document.getElementById("floating-booking-alert");
+      if (alertBtn) alertBtn.classList.add("hidden");
+      switchTab('citas');
+    }
 
     function isMaintenanceSelected() {
       return currentService.name === "Mantenimiento";
@@ -831,18 +854,12 @@
       input.value = value;
     }
 
-    // ==========================================
-    // FUNCIONES DEL MODAL CON ZOOM
-    // ==========================================
     function openDesignModal(fileUrl, fileType) {
       const modal = document.getElementById('design-modal');
       const imgPreview = document.getElementById('modal-img-preview');
       const videoPreview = document.getElementById('modal-video-preview');
       
-      if (!modal || !imgPreview || !videoPreview) {
-        console.warn("Elementos del modal no encontrados en el DOM.");
-        return;
-      }
+      if (!modal || !imgPreview || !videoPreview) return;
 
       currentScale = 1.0;
       imgPreview.style.transform = `scale(${currentScale})`;
@@ -884,19 +901,14 @@
     function adjustZoom(delta) {
       currentScale = Math.max(1.0, Math.min(3.5, currentScale + delta));
       const imgPreview = document.getElementById('modal-img-preview');
-      if (imgPreview) {
-        imgPreview.style.transform = `scale(${currentScale})`;
-      }
+      if (imgPreview) imgPreview.style.transform = `scale(${currentScale})`;
     }
 
     function resetZoom() {
       currentScale = 1.0;
       const imgPreview = document.getElementById('modal-img-preview');
-      if (imgPreview) {
-        imgPreview.style.transform = `scale(${currentScale})`;
-      }
+      if (imgPreview) imgPreview.style.transform = `scale(${currentScale})`;
     }
-    // ==========================================
 
     function handleDesignFileSelect(input) {
       if (input.files && input.files[0]) {
@@ -933,18 +945,13 @@
               uploadedDesignDataUrl = canvas.toDataURL('image/jpeg', 0.7);
               uploadedFileType = 'image';
 
-              const previewContainer = document.getElementById('file-preview-container');
+              document.getElementById('file-preview-container').classList.remove('hidden');
+              document.getElementById('btn-remove-file').classList.remove('hidden');
               const imgPreview = document.getElementById('img-preview');
-              const videoPreview = document.getElementById('video-preview');
-              const labelText = document.getElementById('file-label-text');
-              const btnRemove = document.getElementById('btn-remove-file');
-
-              previewContainer.classList.remove('hidden');
-              btnRemove.classList.remove('hidden');
               imgPreview.src = uploadedDesignDataUrl;
               imgPreview.classList.remove('hidden');
-              videoPreview.classList.add('hidden');
-              labelText.textContent = "Foto seleccionada ✓";
+              document.getElementById('video-preview').classList.add('hidden');
+              document.getElementById('file-label-text').textContent = "Foto seleccionada ✓";
             };
             img.src = e.target.result;
           };
@@ -955,18 +962,13 @@
             uploadedDesignDataUrl = e.target.result;
             uploadedFileType = 'video';
 
-            const previewContainer = document.getElementById('file-preview-container');
-            const imgPreview = document.getElementById('img-preview');
+            document.getElementById('file-preview-container').classList.remove('hidden');
+            document.getElementById('btn-remove-file').classList.remove('hidden');
             const videoPreview = document.getElementById('video-preview');
-            const labelText = document.getElementById('file-label-text');
-            const btnRemove = document.getElementById('btn-remove-file');
-
-            previewContainer.classList.remove('hidden');
-            btnRemove.classList.remove('hidden');
             videoPreview.src = uploadedDesignDataUrl;
             videoPreview.classList.remove('hidden');
-            imgPreview.classList.add('hidden');
-            labelText.textContent = "Video seleccionado ✓";
+            document.getElementById('img-preview').classList.add('hidden');
+            document.getElementById('file-label-text').textContent = "Video seleccionado ✓";
           };
           reader.readAsDataURL(file);
         }
@@ -1009,7 +1011,18 @@
         .order('created_at', { ascending: false });
 
       if (!error && data) {
+        if (initialAppointmentsLoaded) {
+          const brandNew = data.filter(item => item.status === 'pendiente' && !knownAppointmentIds.has(item.id));
+          if (brandNew.length > 0) {
+            const first = brandNew[0];
+            showFloatingBookingAlert(`${first.cliente} — ${first.service}`);
+            showMiniNotification(`Nueva cita: ${first.cliente} (${first.date})`);
+          }
+        }
+        knownAppointmentIds = new Set(data.map(item => item.id));
+        initialAppointmentsLoaded = true;
         appointmentsDatabase = data;
+        updatePendingBadge();
         renderCalendar();
         calculateAvailableTimeSlots();
         if (isAdminAuthenticated) {
@@ -1025,9 +1038,8 @@
         .on(
           'postgres_changes',
           { event: '*', schema: 'public', table: 'citas' },
-          (payload) => {
+          () => {
             fetchAppointmentsFromSupabase();
-            showMiniNotification("¡Agenda sincronizada en tiempo real!");
           }
         )
         .subscribe();
@@ -1043,7 +1055,7 @@
       toast.classList.add("opacity-100", "translate-y-0");
 
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => hideToast(), 2800);
+      toastTimer = setTimeout(() => hideToast(), 3400);
     }
 
     function hideToast() {
@@ -1067,6 +1079,9 @@
       }
 
       if (tabId === 'citas') {
+        const alertBtn = document.getElementById("floating-booking-alert");
+        if (alertBtn) alertBtn.classList.add("hidden");
+
         const loginScreen = document.getElementById('admin-login-screen');
         const adminPanel = document.getElementById('admin-panel-content');
 
@@ -1414,8 +1429,12 @@
       }
 
       if (!error) {
+        knownAppointmentIds.add(newAppointment.id);
+        appointmentsDatabase.unshift(newAppointment);
+        updatePendingBadge();
+        showFloatingBookingAlert(`${newAppointment.cliente} — ${newAppointment.service}`);
         const waMessage = buildStudioWhatsAppNotification(newAppointment);
-        showMiniNotification('¡Cita registrada! Abriendo WhatsApp para notificar a Carolina...');
+        showMiniNotification(`¡Cita agendada para ${newAppointment.cliente}! Notificando a Carolina...`);
         openStudioWhatsApp(waMessage);
         setTimeout(() => switchTab('inicio'), 1200);
       } else {
@@ -1437,6 +1456,7 @@
       if (elPend) elPend.textContent = pendingCount;
       if (elIng) elIng.textContent = `$${totalIngresos.toFixed(2)}`;
       if (elBcv) elBcv.textContent = `${TASA_BCV.toFixed(2)} Bs`;
+      updatePendingBadge();
     }
 
     function setAppointmentsFilter(status, btn) {
@@ -1586,9 +1606,6 @@
       }
     }
 
-    // ==========================================
-    // BLOQUEO DE DÍA COMPLETO (BOTÓN DIRECTO)
-    // ==========================================
     function openBlockDayModal() {
       const modal = document.getElementById('block-day-modal');
       const input = document.getElementById('inp-block-day-date');
