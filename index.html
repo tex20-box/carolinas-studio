@@ -480,16 +480,16 @@
         <section class="bg-white/95 backdrop-blur-md rounded-2xl p-3.5 border border-pink-100 shadow-xs space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-bold text-slate-900">2. Modalidad de Atención</h3>
-            <span class="text-[10px] bg-pink-100 text-[#b3006b] px-2 py-0.5 rounded-full font-bold">Domicilio +$2.50</span>
+            <span class="text-[10px] bg-pink-100 text-[#b3006b] px-2 py-0.5 rounded-full font-bold">Domicilio +$3.00</span>
           </div>
           <div class="grid grid-cols-2 gap-2" id="modality-grid">
             <button class="modality-btn py-3 px-3 rounded-xl border-2 border-[#b3006b] bg-pink-50/80 text-[#b3006b] flex flex-col items-center justify-center gap-1 active:scale-95 transition-all font-bold text-xs cursor-pointer" onclick="selectModality('Estudio Caucagua Viamar', 0.00, this)" type="button">
               <span class="text-lg">🏠</span>
               <span>En Caucagua Viamar ($0.00)</span>
             </button>
-            <button class="modality-btn py-3 px-3 rounded-xl border border-pink-200 bg-white text-slate-700 flex flex-col items-center justify-center gap-1 active:scale-95 transition-all hover:bg-pink-50 font-bold text-xs cursor-pointer" onclick="selectModality('A Domicilio (+$2.50)', 2.50, this)" type="button">
+            <button class="modality-btn py-3 px-3 rounded-xl border border-pink-200 bg-white text-slate-700 flex flex-col items-center justify-center gap-1 active:scale-95 transition-all hover:bg-pink-50 font-bold text-xs cursor-pointer" onclick="selectModality('A Domicilio (+$3.00)', 3.00, this)" type="button">
               <span class="text-lg">🚗</span>
-              <span>A Domicilio (+$2.50)</span>
+              <span>A Domicilio (+$3.00)</span>
             </button>
           </div>
         </section>
@@ -735,7 +735,7 @@
 
   </div>
 
-  <!-- JAVASCRIPT CON FUNCIONALIDAD DE MODAL, ZOOM Y BLOQUEO DE DÍAS -->
+  <!-- JAVASCRIPT CON FUNCIONALIDAD DE MODAL, ZOOM, BLOQUEO DE DÍAS Y NOTIFICACIÓN WHATSAPP -->
   <script>
     // ==========================================
     // CONFIGURACIÓN DE SUPABASE
@@ -809,7 +809,7 @@
     }
 
     // ==========================================
-    // FUNCIONES DEL MODAL CON ZOOM (AJUSTADAS)
+    // FUNCIONES DEL MODAL CON ZOOM
     // ==========================================
     function openDesignModal(fileUrl, fileType) {
       const modal = document.getElementById('design-modal');
@@ -1309,10 +1309,40 @@
       const totalBsDisplay = document.getElementById("summary-total-bs");
 
       if (title) title.textContent = `Servicio (${currentService.name}):`;
-      if (usdDisplay) usdDisplay.textContent = `$${currentService.price.toFixed(2)}${modalityFee > 0 ? ' (+$2.50)' : ''}`;
+      if (usdDisplay) usdDisplay.textContent = `$${currentService.price.toFixed(2)}${modalityFee > 0 ? ` (+$${modalityFee.toFixed(2)})` : ''}`;
       if (durationDisplay) durationDisplay.textContent = `${currentService.durationMin} min`;
       if (totalUsdDisplay) totalUsdDisplay.textContent = `$${totalUsd.toFixed(2)}`;
       if (totalBsDisplay) totalBsDisplay.textContent = `${totalBs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs`;
+    }
+
+    function buildStudioWhatsAppNotification(apt) {
+      const totalBs = (parseFloat(apt.total_usd || 0) * TASA_BCV).toLocaleString('es-VE', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+      const mediaNote = apt.design_file
+        ? (apt.design_type === 'video' ? "🎥 Adjuntó un video de referencia en la app" : "🖼️ Adjuntó una foto de referencia en la app")
+        : "Sin archivo adjunto";
+
+      return (
+        `💅 *¡NUEVA CITA AGENDADA - CAROLINA'S STUDIO!* ✨\n\n` +
+        `👤 *Cliente:* ${apt.cliente}\n` +
+        `📱 *Teléfono:* ${apt.phone || 'No indicado'}\n` +
+        `✨ *Servicio:* ${apt.service} (${apt.duration_min} min)\n` +
+        `📍 *Modalidad:* ${apt.modality}\n` +
+        `📅 *Fecha y Hora:* ${apt.date}\n` +
+        `💳 *Método de pago:* ${apt.payment}\n` +
+        `💵 *Total:* $${parseFloat(apt.total_usd || 0).toFixed(2)} (${totalBs} Bs)\n` +
+        `📎 *Diseño:* ${mediaNote}\n\n` +
+        `Revisa el *Panel Administrador* en la app para aceptar o rechazar la cita.`
+      );
+    }
+
+    function openStudioWhatsApp(message) {
+      if (!NUMERO_ESTUDIO) return;
+      const cleanStudioPhone = NUMERO_ESTUDIO.replace(/[^0-9]/g, '');
+      const whatsappUrl = `https://api.whatsapp.com/send?phone=${cleanStudioPhone}&text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank');
     }
 
     async function confirmAppointment() {
@@ -1328,16 +1358,16 @@
         btnText.innerHTML = `Procesando reserva... ⏳`;
       }
 
-      const nombre = document.getElementById("inp-nombre") ? document.getElementById("inp-nombre").value : "Cliente";
-      const apellido = document.getElementById("inp-apellido") ? document.getElementById("inp-apellido").value : "";
-      const phone = document.getElementById("inp-phone") ? document.getElementById("inp-phone").value : "";
+      const nombre = document.getElementById("inp-nombre") ? document.getElementById("inp-nombre").value.trim() : "Cliente";
+      const apellido = document.getElementById("inp-apellido") ? document.getElementById("inp-apellido").value.trim() : "";
+      const phone = document.getElementById("inp-phone") ? document.getElementById("inp-phone").value.trim() : "";
 
       const totalUsd = currentService.price + modalityFee;
       const startMin = parse12hToMinutes(selectedTime);
 
       const newAppointment = {
         id: 'apt-' + Date.now(),
-        cliente: `${nombre} ${apellido}`,
+        cliente: `${nombre} ${apellido}`.trim(),
         phone: phone,
         service: currentService.name,
         modality: selectedModality,
@@ -1360,7 +1390,9 @@
       }
 
       if (!error) {
-        showMiniNotification('¡Cita solicitada con éxito a la nube!');
+        const waMessage = buildStudioWhatsAppNotification(newAppointment);
+        showMiniNotification('¡Cita registrada! Abriendo WhatsApp para notificar a Carolina...');
+        openStudioWhatsApp(waMessage);
         setTimeout(() => switchTab('inicio'), 1200);
       } else {
         console.error("Error al guardar en Supabase:", error);
