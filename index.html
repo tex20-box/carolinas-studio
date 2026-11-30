@@ -239,14 +239,14 @@
             <span class="material-symbols-outlined text-[18px]" id="dark-mode-icon">dark_mode</span>
           </button>
 
-          <!-- Tasa BCV Pill -->
-          <button class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200/70 text-amber-900 shadow-xs text-xs font-semibold active:scale-95 transition-transform hover:bg-amber-100/80 cursor-pointer" onclick="promptEditBcv()" type="button" title="Haz clic para actualizar la tasa BCV manualmente">
+          <!-- Indicador Tasa BCV (Solo lectura en vista pública; ajuste en Panel Admin) -->
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200/70 text-amber-900 shadow-xs text-xs font-semibold select-none" title="Tasa BCV gestionada desde el Panel Administrador">
             <svg class="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0" viewBox="0 0 24 24">
               <circle cx="12" cy="12" fill="#fef3c7" r="9" stroke="currentColor" stroke-width="1.5"></circle>
               <path d="M12 7v10M9 9.5a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3m0 2.5h.01" stroke="#b45309" stroke-linecap="round" stroke-width="1.8"></path>
             </svg>
             <span>BCV: <strong class="text-[#b3006b]" id="global-bcv-tag">Cargando...</strong></span>
-          </button>
+          </div>
         </div>
       </div>
       
@@ -744,7 +744,7 @@
     const SUPABASE_KEY = "sb_publishable_XR2hC2rItoyRhGuD6DMvQQ_vmgx1_2v";
     const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    let NUMERO_ESTUDIO = "584126284665"; 
+    let NUMERO_ESTUDIO = "584127335975"; 
     let TASA_BCV = 887.30;              
     let ADMIN_PIN = "Lasy27**";         // Clave de Administrador
     
@@ -1547,6 +1547,10 @@
     }
 
     function promptEditBcv() {
+      if (!isAdminAuthenticated) {
+        showMiniNotification("Solo la administración puede ajustar la tasa BCV.");
+        return;
+      }
       const input = prompt("Ingresa la nueva tasa oficial BCV:", TASA_BCV);
       if (input && !isNaN(parseFloat(input))) {
         TASA_BCV = parseFloat(input);
