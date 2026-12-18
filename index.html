@@ -5,15 +5,15 @@
   <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
   <title>Carolina's Studio - Agendamiento &amp; Portafolio</title>
   
-  <!-- Configuración PWA / Ícono Rosado Garantizado -->
-  <link id="dynamic-manifest" rel="manifest" href=""/>
+  <!-- Configuración PWA / Ícono Rosado Real + Service Worker Push -->
+  <link rel="manifest" href="./manifest.json"/>
   <meta name="theme-color" content="#b3006b"/>
   <meta name="mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="Carolina's"/>
-  <link id="dynamic-apple-icon" rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff79bd'/%3E%3Cstop offset='100%25' stop-color='%23b3006b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ccircle cx='90' cy='84' r='44' fill='none' stroke='%23ffffff' stroke-width='5' opacity='0.35'/%3E%3Ctext x='90' y='103' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif' font-size='56' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E"/>
-  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff79bd'/%3E%3Cstop offset='100%25' stop-color='%23b3006b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ctext x='90' y='108' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif' font-size='60' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"/>
+  <link id="dynamic-favicon" rel="icon" type="image/png" href="./icon-192.png"/>
   
   <link href="https://fonts.googleapis.com" rel="preconnect"/>
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -178,10 +178,16 @@
     }
     body.dark-mode .bg-white,
     body.dark-mode .bg-white\/95,
+    body.dark-mode .bg-white\/90,
     body.dark-mode .bg-white\/50 {
       background-color: #1a121d !important;
       color: #f3e8f6 !important;
       border-color: #3b253b !important;
+    }
+    body.dark-mode .bg-slate-50,
+    body.dark-mode .bg-slate-100 {
+      background-color: #241828 !important;
+      color: #e9d8ec !important;
     }
     body.dark-mode .text-slate-900,
     body.dark-mode .text-slate-800,
@@ -192,19 +198,82 @@
     body.dark-mode .text-slate-600 {
       color: #c9b4cc !important;
     }
+    body.dark-mode .text-slate-400 {
+      color: #a68fa9 !important;
+    }
     body.dark-mode input,
-    body.dark-mode select {
+    body.dark-mode select,
+    body.dark-mode textarea {
       background-color: #241828 !important;
       color: #ffffff !important;
       border-color: #4a2e4b !important;
+    }
+    body.dark-mode input::placeholder,
+    body.dark-mode textarea::placeholder {
+      color: #9e87a1 !important;
     }
     body.dark-mode header {
       background-color: rgba(26, 18, 29, 0.95) !important;
       border-color: #3b253b !important;
     }
-    body.dark-mode .bg-pink-50 {
+    body.dark-mode .bg-pink-50,
+    body.dark-mode .bg-pink-50\/50,
+    body.dark-mode .bg-pink-50\/60,
+    body.dark-mode .bg-pink-50\/70,
+    body.dark-mode .bg-pink-50\/80 {
       background-color: #2a1628 !important;
       border-color: #4a2e4b !important;
+    }
+    body.dark-mode .bg-pink-100,
+    body.dark-mode .bg-pink-100\/70,
+    body.dark-mode .bg-pink-100\/80 {
+      background-color: #381b35 !important;
+      border-color: #5c2a54 !important;
+      color: #f9a8d4 !important;
+    }
+    body.dark-mode .border-pink-100,
+    body.dark-mode .border-pink-100\/90,
+    body.dark-mode .border-pink-200,
+    body.dark-mode .border-pink-200\/80 {
+      border-color: #3f2540 !important;
+    }
+    body.dark-mode .bg-amber-50 {
+      background-color: #2d2211 !important;
+      border-color: #5c4319 !important;
+      color: #fde68a !important;
+    }
+    body.dark-mode .text-amber-700,
+    body.dark-mode .text-amber-900 {
+      color: #fcd34d !important;
+    }
+    body.dark-mode .bg-rose-50,
+    body.dark-mode .bg-rose-100 {
+      background-color: #331622 !important;
+      border-color: #5e2239 !important;
+      color: #fda4af !important;
+    }
+    body.dark-mode .text-rose-700,
+    body.dark-mode .text-rose-800,
+    body.dark-mode .text-rose-900 {
+      color: #fda4af !important;
+    }
+    body.dark-mode .bg-emerald-50 {
+      background-color: #102a20 !important;
+      border-color: #1e523e !important;
+      color: #6ee7b7 !important;
+    }
+    body.dark-mode .cal-day-btn:not(.is-selected-day):not(.is-blocked-day):not(:disabled):hover {
+      background-color: #3f1d3b !important;
+    }
+    body.dark-mode .cal-day-btn:disabled {
+      color: #5d4b60 !important;
+    }
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-content.block {
+      animation: tabFadeIn 0.2s ease-out;
     }
   </style>
 </head>
@@ -240,14 +309,15 @@
     </div>
   </button>
 
-  <!-- ================= MODAL DE ZOOM PARA DISEÑO DE CITA ================= -->
-  <div id="design-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden flex flex-col items-center justify-center p-4">
+  <!-- ================= MODAL DE ZOOM PARA DISEÑO DE CITA / PORTAFOLIO ================= -->
+  <div id="design-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden flex flex-col items-center justify-center p-4" onclick="if (event.target === this) closeDesignModal()">
     <div class="relative w-full max-w-lg bg-slate-900 rounded-3xl overflow-hidden border border-pink-500/30 shadow-2xl flex flex-col max-h-[90vh]">
       <div class="flex items-center justify-between px-4 py-3 bg-slate-950 border-b border-slate-800">
-        <h3 class="text-sm font-bold text-white flex items-center gap-2">
-          <span class="material-symbols-outlined text-[18px] text-[#b3006b]">image</span> Diseño de Referencia
+        <h3 class="text-sm font-bold text-white flex items-center gap-2 truncate pr-2">
+          <span class="material-symbols-outlined text-[18px] text-[#b3006b] shrink-0">image</span>
+          <span id="design-modal-title" class="truncate">Diseño de Referencia</span>
         </h3>
-        <button onclick="closeDesignModal()" class="w-8 h-8 rounded-full bg-rose-600/80 hover:bg-rose-600 text-white flex items-center justify-center transition-colors cursor-pointer" title="Cerrar">
+        <button onclick="closeDesignModal()" type="button" class="w-8 h-8 rounded-full bg-rose-600/80 hover:bg-rose-600 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0" title="Cerrar">
           <span class="material-symbols-outlined text-[18px]">close</span>
         </button>
       </div>
@@ -257,19 +327,71 @@
         <video id="modal-video-preview" controls class="hidden max-w-full max-h-[70vh] object-contain"></video>
       </div>
 
-      <div class="flex items-center justify-between px-4 py-3 bg-slate-950 border-t border-slate-800 text-xs text-slate-400">
-        <span>Haz clic en la imagen o usa los botones para hacer zoom</span>
-        <div class="flex items-center gap-2">
-          <button onclick="adjustZoom(-0.25)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold cursor-pointer">- Zoom</button>
-          <button onclick="resetZoom()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold cursor-pointer">100%</button>
-          <button onclick="adjustZoom(0.25)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold cursor-pointer">+ Zoom</button>
+      <div id="design-modal-zoom-bar" class="flex items-center justify-between px-4 py-3 bg-slate-950 border-t border-slate-800 text-xs text-slate-400">
+        <span>Toca la imagen o usa los botones para hacer zoom</span>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="adjustZoom(-0.25)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold cursor-pointer">- Zoom</button>
+          <button type="button" onclick="resetZoom()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold cursor-pointer">100%</button>
+          <button type="button" onclick="adjustZoom(0.25)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold cursor-pointer">+ Zoom</button>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- ================= MODAL DE COMPROBANTE DE CITA RESERVADA ================= -->
+  <div id="booking-success-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden flex flex-col items-center justify-center p-4 font-sans-alt" onclick="if (event.target === this) closeBookingSuccessModal('inicio')">
+    <div class="w-full max-w-sm bg-white rounded-3xl p-5 border border-pink-100 shadow-2xl space-y-4">
+      <div class="text-center space-y-2">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#b3006b] to-pink-500 text-white mx-auto flex items-center justify-center shadow-md">
+          <span class="material-symbols-outlined text-[30px]">check_circle</span>
+        </div>
+        <h3 class="text-lg font-extrabold text-slate-900">¡Solicitud Enviada! ✨</h3>
+        <p class="text-xs text-slate-500 leading-relaxed">Tu turno quedó registrado y está <strong class="text-amber-700">pendiente de confirmación</strong> por Carolina. Te avisaremos por WhatsApp.</p>
+      </div>
+
+      <div class="rounded-2xl bg-pink-50/70 border border-pink-100 p-3.5 space-y-1.5 text-xs">
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-500">Servicio:</span>
+          <strong class="text-slate-900 text-right" id="success-service">--</strong>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-500">Fecha y Hora:</span>
+          <strong class="text-[#b3006b] text-right" id="success-datetime">--</strong>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-500">Modalidad:</span>
+          <strong class="text-slate-900 text-right" id="success-modality">--</strong>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-500">Método de Pago:</span>
+          <strong class="text-slate-900 text-right" id="success-payment">--</strong>
+        </div>
+        <div class="h-px bg-pink-200/70 my-1"></div>
+        <div class="flex justify-between items-baseline">
+          <span class="font-bold text-slate-700">Total Estimado:</span>
+          <div class="text-right">
+            <span class="text-base font-extrabold text-[#b3006b] block leading-tight" id="success-total-usd">$0.00</span>
+            <span class="text-[11px] font-bold text-pink-700" id="success-total-bs">-- Bs</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2 pt-1">
+        <button type="button" onclick="closeBookingSuccessModal('citas')" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#b3006b] to-pink-600 text-white text-xs font-bold shadow-sm active:scale-95 transition-transform cursor-pointer flex items-center justify-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px]">calendar_month</span> Ver en Mis Citas
+        </button>
+        <a id="btn-add-google-cal" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-pink-50 border border-pink-200 text-[#b3006b] text-xs font-bold active:scale-95 transition-transform cursor-pointer flex items-center justify-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px]">event</span> Agregar a Google Calendar
+        </a>
+        <button type="button" onclick="closeBookingSuccessModal('inicio')" class="w-full py-2 px-4 rounded-xl text-slate-500 hover:text-slate-800 text-xs font-bold cursor-pointer">
+          Volver al Inicio
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= MODAL PARA BLOQUEAR DÍA COMPLETO ==================== -->
-  <div id="block-day-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex flex-col items-center justify-center p-4 font-sans-alt">
+  <div id="block-day-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex flex-col items-center justify-center p-4 font-sans-alt" onclick="if (event.target === this) closeBlockDayModal()">
     <div class="w-full max-w-sm bg-white rounded-3xl p-5 border border-pink-100 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-1.5">
@@ -291,6 +413,87 @@
     </div>
   </div>
 
+  <!-- ================= MODAL PARA BLOQUEAR HORARIO PARCIAL ==================== -->
+  <div id="block-schedule-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex flex-col items-center justify-center p-4 font-sans-alt" onclick="if (event.target === this) closeBlockScheduleModal()">
+    <div class="w-full max-w-sm bg-white rounded-3xl p-5 border border-pink-100 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[20px] text-[#b3006b]">schedule</span> Bloquear Horario
+        </h3>
+        <button onclick="closeBlockScheduleModal()" type="button" class="text-slate-400 hover:text-slate-700 p-1 cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <p class="text-xs text-slate-500">Elige la fecha y el rango de horas que deseas reservar como no disponible.</p>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1" for="inp-block-sched-date">Fecha *</label>
+          <input type="date" id="inp-block-sched-date" class="w-full bg-slate-50 border border-pink-200 rounded-xl px-3 py-2.5 text-xs text-slate-900 font-bold focus:outline-none focus:border-[#b3006b]">
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1" for="sel-block-start">Hora Inicio</label>
+            <select id="sel-block-start" class="w-full bg-slate-50 border border-pink-200 rounded-xl px-2.5 py-2.5 text-xs text-slate-900 font-bold focus:outline-none focus:border-[#b3006b]"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1" for="sel-block-end">Hora Fin</label>
+            <select id="sel-block-end" class="w-full bg-slate-50 border border-pink-200 rounded-xl px-2.5 py-2.5 text-xs text-slate-900 font-bold focus:outline-none focus:border-[#b3006b]"></select>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button type="button" onclick="closeBlockScheduleModal()" class="py-2.5 px-3 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-200 cursor-pointer">Cancelar</button>
+        <button type="button" onclick="confirmBlockSchedule()" class="py-2.5 px-3 rounded-xl bg-[#b3006b] text-white text-xs font-bold hover:bg-[#99005a] shadow-sm cursor-pointer">Bloquear Horario</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL PARA AJUSTAR TASA BCV ==================== -->
+  <div id="edit-bcv-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex flex-col items-center justify-center p-4 font-sans-alt" onclick="if (event.target === this) closeEditBcvModal()">
+    <div class="w-full max-w-sm bg-white rounded-3xl p-5 border border-pink-100 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[20px] text-[#b3006b]">currency_exchange</span> Ajustar Tasa BCV
+        </h3>
+        <button onclick="closeEditBcvModal()" type="button" class="text-slate-400 hover:text-slate-700 p-1 cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <p class="text-xs text-slate-500">Define manualmente la tasa BCV en bolívares o vuelve a consultar la tasa oficial automática.</p>
+      <div>
+        <label class="block text-[11px] font-bold text-slate-600 mb-1" for="inp-bcv-rate">Tasa BCV (Bs por $1 USD)</label>
+        <input type="number" step="0.01" min="1" id="inp-bcv-rate" class="w-full bg-slate-50 border border-pink-200 rounded-xl px-3 py-2.5 text-sm text-slate-900 font-bold focus:outline-none focus:border-[#b3006b]" placeholder="Ej: 887.30">
+      </div>
+      <button type="button" onclick="resetAutoBcvRate()" class="w-full py-2 px-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold hover:bg-amber-100 cursor-pointer flex items-center justify-center gap-1.5">
+        <span class="material-symbols-outlined text-[16px]">sync</span> Restaurar tasa automática BCV
+      </button>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="closeEditBcvModal()" class="py-2.5 px-3 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-200 cursor-pointer">Cancelar</button>
+        <button type="button" onclick="confirmEditBcv()" class="py-2.5 px-3 rounded-xl bg-[#b3006b] text-white text-xs font-bold hover:bg-[#99005a] shadow-sm cursor-pointer">Guardar Tasa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL DE CONFIRMACIÓN DE ELIMINACIÓN ==================== -->
+  <div id="delete-confirm-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex flex-col items-center justify-center p-4 font-sans-alt" onclick="if (event.target === this) closeDeleteConfirmModal()">
+    <div class="w-full max-w-sm bg-white rounded-3xl p-5 border border-rose-200 shadow-2xl space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]">delete_forever</span>
+        </div>
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">¿Eliminar registro?</h3>
+          <p class="text-xs text-slate-500">Esta acción liberará el horario y no se puede deshacer.</p>
+        </div>
+      </div>
+      <div class="rounded-xl bg-slate-50 border border-pink-100 p-3 text-xs text-slate-700 font-semibold" id="delete-confirm-summary">--</div>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="closeDeleteConfirmModal()" class="py-2.5 px-3 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-200 cursor-pointer">Cancelar</button>
+        <button type="button" onclick="executeConfirmedDelete()" class="py-2.5 px-3 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 shadow-sm cursor-pointer">Sí, Eliminar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Contenedor App Móvil -->
   <div class="w-full max-w-md mx-auto min-h-screen relative pb-24 flex flex-col">
 
@@ -302,7 +505,7 @@
           <p class="text-[10px] font-bold text-[#b3006b]/80 tracking-wider uppercase font-sans-alt" id="header-subtitle">INICIO &amp; PORTAFOLIO</p>
         </div>
         <div class="flex items-center gap-2">
-          <button id="btn-enable-notifs" class="p-2 rounded-full bg-pink-100/70 text-[#b3006b] hover:bg-pink-200 active:scale-95 transition-all cursor-pointer" onclick="requestSystemNotifications(true)" type="button" title="Activar notificaciones en el ícono y navegador">
+          <button id="btn-enable-notifs" class="hidden p-2 rounded-full bg-pink-100/70 text-[#b3006b] hover:bg-pink-200 active:scale-95 transition-all cursor-pointer" onclick="requestSystemNotifications(true)" type="button" title="Activar notificaciones en el ícono y navegador">
             <span class="material-symbols-outlined text-[18px]" id="notif-bell-icon">notifications</span>
           </button>
 
@@ -310,7 +513,7 @@
             <span class="material-symbols-outlined text-[18px]" id="dark-mode-icon">dark_mode</span>
           </button>
 
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200/70 text-amber-900 shadow-xs text-xs font-semibold select-none" title="Tasa BCV gestionada desde el Panel Administrador">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200/70 text-amber-900 shadow-xs text-xs font-semibold select-none" title="Tasa BCV oficial del día">
             <svg class="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0" viewBox="0 0 24 24">
               <circle cx="12" cy="12" fill="#fef3c7" r="9" stroke="currentColor" stroke-width="1.5"></circle>
               <path d="M12 7v10M9 9.5a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3m0 2.5h.01" stroke="#b45309" stroke-linecap="round" stroke-width="1.8"></path>
@@ -325,8 +528,11 @@
           <span class="text-[#b3006b]">📍</span>
           <span>Estudio Caucagua Viamar &amp; A Domicilio</span>
         </div>
-        <div class="inline-flex items-center px-2 py-0.5 bg-pink-100/80 rounded-full text-[10px] font-bold text-[#b3006b]">
-          Modo Cliente
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="header-mode-badge" onclick="openAdminAccess()" class="inline-flex items-center gap-1 px-2 py-0.5 bg-pink-100/80 rounded-full text-[10px] font-bold text-[#b3006b] hover:bg-pink-200/80 active:scale-95 transition-all cursor-pointer" title="Acceso Administradora">
+            <span class="material-symbols-outlined text-[12px]" id="header-mode-icon">person</span>
+            <span id="header-mode-text">Modo Cliente</span>
+          </button>
         </div>
       </div>
     </header>
@@ -359,6 +565,10 @@
             <span class="text-[#b3006b]">📍</span> Estudio Caucagua Viamar
           </span>
         </div>
+        <button type="button" onclick="switchTab('agenda')" class="w-full mt-1 py-3 px-4 rounded-2xl bg-gradient-to-r from-[#b3006b] via-pink-600 to-[#db1b86] text-white font-bold text-xs shadow-sm active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer hover:opacity-95">
+          <span class="material-symbols-outlined text-[18px]">calendar_add_on</span>
+          <span>Agendar mi cita ahora 💅</span>
+        </button>
       </section>
 
       <section class="w-full bg-white rounded-3xl p-4 border border-pink-100 shadow-xs flex items-start gap-3">
@@ -379,66 +589,122 @@
       </section>
 
       <section class="space-y-3 pt-1">
-        <div>
-          <span class="text-[10px] font-bold text-[#b3006b] tracking-wider uppercase flex items-center gap-1">
-            <span class="material-symbols-outlined text-[12px]">photo_camera</span> PORTAFOLIO EXCLUSIVO
-          </span>
-          <h3 class="text-base font-extrabold text-slate-900 leading-tight">Trabajos Realizados &amp; Diseños Recientes</h3>
+        <div class="flex items-end justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-bold text-[#b3006b] tracking-wider uppercase flex items-center gap-1">
+              <span class="material-symbols-outlined text-[12px]">photo_camera</span> PORTAFOLIO EXCLUSIVO
+            </span>
+            <h3 class="text-base font-extrabold text-slate-900 leading-tight">Trabajos Realizados &amp; Precios</h3>
+          </div>
+          <span class="text-[10px] text-slate-400 font-semibold shrink-0">Toca para ampliar</span>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
-          <div class="bg-white rounded-2xl border border-pink-100 overflow-hidden shadow-xs space-y-2 pb-2.5 transition-transform hover:-translate-y-1 duration-200">
-            <div class="relative h-36 bg-slate-100 overflow-hidden">
-              <img src="retiro.jpg" alt="Retiro" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"/>
-              <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-white/90 backdrop-blur-md text-[#b3006b] text-[10px] font-bold shadow-xs">Retiro</span>
+          <div class="bg-white rounded-2xl border border-pink-100 overflow-hidden shadow-xs flex flex-col justify-between pb-2.5 transition-transform hover:-translate-y-0.5 duration-200">
+            <div>
+              <div class="relative h-36 bg-slate-100 overflow-hidden cursor-zoom-in group" onclick="openDesignModal('retiro.jpg', 'image', 'Retiro — Remoción Segura ($2.00)')">
+                <img src="retiro.jpg" alt="Retiro" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-white/90 backdrop-blur-md text-[#b3006b] text-[10px] font-bold shadow-xs">Retiro</span>
+                <span class="absolute top-2 right-2 w-6 h-6 rounded-full bg-black/45 text-white flex items-center justify-center backdrop-blur-xs">
+                  <span class="material-symbols-outlined text-[14px]">zoom_in</span>
+                </span>
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-[#b3006b]/90 text-white text-[10px] font-extrabold shadow-xs">$2.00</span>
+              </div>
+              <div class="px-2.5 pt-2 space-y-0.5">
+                <h4 class="text-xs font-bold text-slate-900 leading-tight">Remoción Segura</h4>
+                <p class="text-[11px] text-slate-500 line-clamp-2">Remoción delicada sin maltrato • 30 min</p>
+              </div>
             </div>
-            <div class="px-2.5 space-y-0.5">
-              <h4 class="text-xs font-bold text-slate-900 leading-tight">Remoción Segura</h4>
-              <p class="text-[11px] text-slate-500 line-clamp-2">Remoción delicada sin maltrato de la uña natural.</p>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl border border-pink-100 overflow-hidden shadow-xs space-y-2 pb-2.5 transition-transform hover:-translate-y-1 duration-200">
-            <div class="relative h-36 bg-slate-100 overflow-hidden">
-              <img src="semipermanente.jpg" alt="Semipermanente" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"/>
-              <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-white/90 backdrop-blur-md text-[#b3006b] text-[10px] font-bold shadow-xs">Semipermanente</span>
-            </div>
-            <div class="px-2.5 space-y-0.5">
-              <h4 class="text-xs font-bold text-slate-900 leading-tight">Esmaltado en Gel</h4>
-              <p class="text-[11px] text-slate-500 line-clamp-2">Brillo intacto y durabilidad garantizada por semanas.</p>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl border border-pink-100 overflow-hidden shadow-xs space-y-2 pb-2.5 transition-transform hover:-translate-y-1 duration-200">
-            <div class="relative h-36 bg-slate-100 overflow-hidden">
-              <img src="mantenimiento.jpeg" alt="Mantenimiento" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"/>
-              <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-white/90 backdrop-blur-md text-[#b3006b] text-[10px] font-bold shadow-xs">Mantenimiento</span>
-            </div>
-            <div class="px-2.5 space-y-0.5">
-              <h4 class="text-xs font-bold text-slate-900 leading-tight">Relleno &amp; Estética</h4>
-              <p class="text-[11px] text-slate-500 line-clamp-2">Corte, balance de estructura y reestructuración.</p>
+            <div class="px-2.5 pt-2">
+              <button type="button" onclick="bookFromPortfolio('Retiro', 2.00, 30, 'service-retiro')" class="w-full py-1.5 px-2 rounded-xl bg-pink-50 hover:bg-pink-100 border border-pink-200 text-[#b3006b] text-[11px] font-bold active:scale-95 transition-all cursor-pointer">
+                Reservar →
+              </button>
             </div>
           </div>
 
-          <div class="bg-white rounded-2xl border border-pink-100 overflow-hidden shadow-xs space-y-2 pb-2.5 transition-transform hover:-translate-y-1 duration-200">
-            <div class="relative h-36 bg-slate-100 overflow-hidden">
-              <img src="nivelacion.jpg" alt="Nivelación" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"/>
-              <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-white/90 backdrop-blur-md text-[#b3006b] text-[10px] font-bold shadow-xs">Nivelación</span>
+          <div class="bg-white rounded-2xl border border-pink-100 overflow-hidden shadow-xs flex flex-col justify-between pb-2.5 transition-transform hover:-translate-y-0.5 duration-200">
+            <div>
+              <div class="relative h-36 bg-slate-100 overflow-hidden cursor-zoom-in group" onclick="openDesignModal('semipermanente.jpg', 'image', 'Semipermanente — Esmaltado en Gel ($8.00)')">
+                <img src="semipermanente.jpg" alt="Semipermanente" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-white/90 backdrop-blur-md text-[#b3006b] text-[10px] font-bold shadow-xs">Semipermanente</span>
+                <span class="absolute top-2 right-2 w-6 h-6 rounded-full bg-black/45 text-white flex items-center justify-center backdrop-blur-xs">
+                  <span class="material-symbols-outlined text-[14px]">zoom_in</span>
+                </span>
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-[#b3006b]/90 text-white text-[10px] font-extrabold shadow-xs">$8.00</span>
+              </div>
+              <div class="px-2.5 pt-2 space-y-0.5">
+                <h4 class="text-xs font-bold text-slate-900 leading-tight">Esmaltado en Gel</h4>
+                <p class="text-[11px] text-slate-500 line-clamp-2">Brillo intacto y durabilidad • 60 min</p>
+              </div>
             </div>
-            <div class="px-2.5 space-y-0.5">
-              <h4 class="text-xs font-bold text-slate-900 leading-tight">Rubber Base Glow</h4>
-              <p class="text-[11px] text-slate-500 line-clamp-2">Ápice equilibrado y máximo refuerzo protector.</p>
+            <div class="px-2.5 pt-2">
+              <button type="button" onclick="bookFromPortfolio('Semipermanente', 8.00, 60, 'service-semipermanente')" class="w-full py-1.5 px-2 rounded-xl bg-pink-50 hover:bg-pink-100 border border-pink-200 text-[#b3006b] text-[11px] font-bold active:scale-95 transition-all cursor-pointer">
+                Reservar →
+              </button>
             </div>
           </div>
 
-          <div class="bg-white rounded-2xl border border-pink-100 overflow-hidden shadow-xs space-y-2 pb-2.5 col-span-2 transition-transform hover:-translate-y-1 duration-200">
-            <div class="relative h-44 bg-slate-100 overflow-hidden">
-              <img src="jelly.jpeg" alt="Jelly Tips" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"/>
+          <div class="bg-white rounded-2xl border border-pink-100 overflow-hidden shadow-xs flex flex-col justify-between pb-2.5 transition-transform hover:-translate-y-0.5 duration-200">
+            <div>
+              <div class="relative h-36 bg-slate-100 overflow-hidden cursor-zoom-in group" onclick="openDesignModal('mantenimiento.jpeg', 'image', 'Mantenimiento — Relleno & Estética ($13.00)')">
+                <img src="mantenimiento.jpeg" alt="Mantenimiento" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-white/90 backdrop-blur-md text-[#b3006b] text-[10px] font-bold shadow-xs">Mantenimiento</span>
+                <span class="absolute top-2 right-2 w-6 h-6 rounded-full bg-black/45 text-white flex items-center justify-center backdrop-blur-xs">
+                  <span class="material-symbols-outlined text-[14px]">zoom_in</span>
+                </span>
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-[#b3006b]/90 text-white text-[10px] font-extrabold shadow-xs">$13.00</span>
+              </div>
+              <div class="px-2.5 pt-2 space-y-0.5">
+                <h4 class="text-xs font-bold text-slate-900 leading-tight">Relleno &amp; Estética</h4>
+                <p class="text-[11px] text-slate-500 line-clamp-2">Balance de estructura • 90 min</p>
+              </div>
+            </div>
+            <div class="px-2.5 pt-2">
+              <button type="button" onclick="bookFromPortfolio('Mantenimiento', 13.00, 90, 'service-mantenimiento')" class="w-full py-1.5 px-2 rounded-xl bg-pink-50 hover:bg-pink-100 border border-pink-200 text-[#b3006b] text-[11px] font-bold active:scale-95 transition-all cursor-pointer">
+                Reservar →
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-pink-100 overflow-hidden shadow-xs flex flex-col justify-between pb-2.5 transition-transform hover:-translate-y-0.5 duration-200">
+            <div>
+              <div class="relative h-36 bg-slate-100 overflow-hidden cursor-zoom-in group" onclick="openDesignModal('nivelacion.jpg', 'image', 'Nivelación — Rubber Base Glow ($13.00)')">
+                <img src="nivelacion.jpg" alt="Nivelación" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-white/90 backdrop-blur-md text-[#b3006b] text-[10px] font-bold shadow-xs">Nivelación</span>
+                <span class="absolute top-2 right-2 w-6 h-6 rounded-full bg-black/45 text-white flex items-center justify-center backdrop-blur-xs">
+                  <span class="material-symbols-outlined text-[14px]">zoom_in</span>
+                </span>
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-[#b3006b]/90 text-white text-[10px] font-extrabold shadow-xs">$13.00</span>
+              </div>
+              <div class="px-2.5 pt-2 space-y-0.5">
+                <h4 class="text-xs font-bold text-slate-900 leading-tight">Rubber Base Glow</h4>
+                <p class="text-[11px] text-slate-500 line-clamp-2">Ápice equilibrado y refuerzo • 90 min</p>
+              </div>
+            </div>
+            <div class="px-2.5 pt-2">
+              <button type="button" onclick="bookFromPortfolio('Nivelación', 13.00, 90, 'service-nivelacion')" class="w-full py-1.5 px-2 rounded-xl bg-pink-50 hover:bg-pink-100 border border-pink-200 text-[#b3006b] text-[11px] font-bold active:scale-95 transition-all cursor-pointer">
+                Reservar →
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-pink-100 overflow-hidden shadow-xs space-y-2 pb-3 col-span-2 transition-transform hover:-translate-y-0.5 duration-200">
+            <div class="relative h-44 bg-slate-100 overflow-hidden cursor-zoom-in group" onclick="openDesignModal('jelly.jpeg', 'image', 'Jelly Tips — Extensiones en Gel ($15.00)')">
+              <img src="jelly.jpeg" alt="Jelly Tips" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
               <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-white/90 backdrop-blur-md text-[#b3006b] text-[10px] font-bold shadow-xs">Jelly Tips</span>
+              <span class="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/45 text-white flex items-center justify-center backdrop-blur-xs">
+                <span class="material-symbols-outlined text-[16px]">zoom_in</span>
+              </span>
+              <span class="absolute bottom-2 right-2 px-2.5 py-0.5 rounded-full bg-[#b3006b]/90 text-white text-xs font-extrabold shadow-xs">$15.00</span>
             </div>
-            <div class="px-3 space-y-0.5">
-              <h4 class="text-xs font-bold text-slate-900 leading-tight">Extensiones en Gel</h4>
-              <p class="text-[11px] text-slate-500">Extensiones ultraligeras, elegantes y con acabados de alta precisión.</p>
+            <div class="px-3 flex items-center justify-between gap-3">
+              <div class="space-y-0.5">
+                <h4 class="text-xs font-bold text-slate-900 leading-tight">Extensiones en Gel</h4>
+                <p class="text-[11px] text-slate-500">Ultraligeras, elegantes y de alta precisión • 120 min</p>
+              </div>
+              <button type="button" onclick="bookFromPortfolio('Jelly tips', 15.00, 120, 'service-jellytips')" class="shrink-0 py-2 px-3.5 rounded-xl bg-pink-50 hover:bg-pink-100 border border-pink-200 text-[#b3006b] text-xs font-bold active:scale-95 transition-all cursor-pointer">
+                Reservar →
+              </button>
             </div>
           </div>
         </div>
@@ -463,15 +729,18 @@
         <section class="space-y-2">
           <div class="flex items-center justify-between px-1">
             <h3 class="text-sm font-bold text-slate-900">1. Selecciona tu Servicio</h3>
-            <span class="text-[11px] text-slate-400 font-sans-alt">Elige 1 opción</span>
+            <span id="service-selection-badge" class="text-[11px] text-slate-400 font-sans-alt font-semibold">Elige 1 opción</span>
           </div>
 
           <div class="space-y-2" id="services-group">
             <div class="service-card cursor-pointer p-3 rounded-2xl bg-white border border-pink-100 hover:border-pink-300 transition-all flex items-center justify-between shadow-xs" id="service-retiro" onclick="selectService('Retiro', 2.00, 30, 'service-retiro')">
               <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-pink-50 text-[#b3006b] flex items-center justify-center shrink-0">💅</div>
+                <div class="service-icon-box w-10 h-10 rounded-xl bg-pink-50 text-[#b3006b] flex items-center justify-center shrink-0">💅</div>
                 <div>
-                  <span class="font-bold text-sm text-slate-900 block">Retiro</span>
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-bold text-sm text-slate-900 block">Retiro</span>
+                    <span class="px-1.5 py-0.5 rounded-full bg-pink-100 text-[#b3006b] text-[9px] font-bold">Combinable</span>
+                  </div>
                   <p class="text-xs text-slate-500 font-sans-alt">Remoción sin maltrato • ⏱ 30 min</p>
                 </div>
               </div>
@@ -480,9 +749,14 @@
               </div>
             </div>
 
+            <div id="retiro-combo-notice" class="hidden p-2.5 rounded-2xl bg-pink-50 border border-pink-200 text-[#b3006b] flex items-start gap-2 text-[11px] leading-snug">
+              <span class="material-symbols-outlined text-[16px] shrink-0 mt-0.5">add_circle</span>
+              <span id="retiro-combo-text" class="font-semibold">Retiro seleccionado. Si deseas, toca otro servicio abajo para combinarlo en la misma cita.</span>
+            </div>
+
             <div class="service-card cursor-pointer p-3 rounded-2xl bg-white border border-pink-100 hover:border-pink-300 transition-all flex items-center justify-between shadow-xs" id="service-semipermanente" onclick="selectService('Semipermanente', 8.00, 60, 'service-semipermanente')">
               <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-pink-50 text-[#b3006b] flex items-center justify-center shrink-0">✨</div>
+                <div class="service-icon-box w-10 h-10 rounded-xl bg-pink-50 text-[#b3006b] flex items-center justify-center shrink-0">✨</div>
                 <div>
                   <span class="font-bold text-sm text-slate-900 block">Semipermanente</span>
                   <p class="text-xs text-slate-500 font-sans-alt">Esmaltado en gel • ⏱ 60 min</p>
@@ -495,7 +769,7 @@
 
             <div class="service-card cursor-pointer p-3 rounded-2xl bg-white border border-pink-100 hover:border-pink-300 transition-all flex items-center justify-between shadow-xs" id="service-mantenimiento" onclick="selectService('Mantenimiento', 13.00, 90, 'service-mantenimiento')">
               <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-pink-50 text-[#b3006b] flex items-center justify-center shrink-0">🛠️</div>
+                <div class="service-icon-box w-10 h-10 rounded-xl bg-pink-50 text-[#b3006b] flex items-center justify-center shrink-0">🛠️</div>
                 <div>
                   <span class="font-bold text-sm text-slate-900 block">Mantenimiento</span>
                   <p class="text-xs text-slate-500 font-sans-alt">Relleno y corte • ⏱ 90 min</p>
@@ -518,10 +792,10 @@
 
             <div class="service-card cursor-pointer p-3 rounded-2xl bg-pink-50/70 border-2 border-[#b3006b] transition-all flex items-center justify-between shadow-xs" id="service-nivelacion" onclick="selectService('Nivelación', 13.00, 90, 'service-nivelacion')">
               <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-[#b3006b] text-white flex items-center justify-center shrink-0">💎</div>
+                <div class="service-icon-box w-10 h-10 rounded-xl bg-[#b3006b] text-white flex items-center justify-center shrink-0">💎</div>
                 <div>
                   <span class="font-bold text-sm text-slate-900 block">Nivelación</span>
-                  <p class="text-xs text-slate-600 font-sans-alt">Refuerzo natural • ⏱ 120 min</p>
+                  <p class="text-xs text-slate-600 font-sans-alt">Refuerzo natural • ⏱ 90 min</p>
                 </div>
               </div>
               <div class="text-right">
@@ -531,7 +805,7 @@
 
             <div class="service-card cursor-pointer p-3 rounded-2xl bg-white border border-pink-100 hover:border-pink-300 transition-all flex items-center justify-between shadow-xs" id="service-jellytips" onclick="selectService('Jelly tips', 15.00, 120, 'service-jellytips')">
               <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-pink-50 text-[#b3006b] flex items-center justify-center shrink-0">🌟</div>
+                <div class="service-icon-box w-10 h-10 rounded-xl bg-pink-50 text-[#b3006b] flex items-center justify-center shrink-0">🌟</div>
                 <div>
                   <span class="font-bold text-sm text-slate-900 block">Jelly tips</span>
                   <p class="text-xs text-slate-500 font-sans-alt">Extensiones ligeras • ⏱ 120 min</p>
@@ -559,24 +833,34 @@
               <span>A Domicilio (+$3.00)</span>
             </button>
           </div>
+          <div id="domicilio-address-box" class="hidden pt-1 space-y-1">
+            <label class="block text-[11px] font-bold text-slate-600" for="inp-direccion">Dirección y punto de referencia *</label>
+            <input class="w-full bg-slate-50 border border-pink-200/80 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#b3006b] transition-colors" id="inp-direccion" type="text" placeholder="Ej: Urb. Viamar, calle 3, casa #12 (portón blanco)" maxlength="140">
+            <span class="text-[10px] text-slate-400 block">Indícanos tu ubicación exacta para llegar puntual.</span>
+          </div>
         </section>
 
         <section class="bg-white/95 backdrop-blur-md rounded-2xl p-3.5 border border-pink-100 shadow-xs space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-bold text-slate-900">3. Calendario &amp; Fecha</h3>
-            <span class="text-xs font-bold text-[#b3006b]" id="display-selected-date">15 de Oct, 2026</span>
+            <span class="text-xs font-bold text-[#b3006b]" id="display-selected-date">Cargando...</span>
           </div>
 
           <div class="bg-pink-50/50 p-3 rounded-2xl border border-pink-100 space-y-2">
             <div class="flex items-center justify-between text-xs font-bold text-slate-800 px-1">
-              <button class="p-1.5 rounded-lg bg-white border border-pink-200 text-[#b3006b] font-bold active:scale-95 cursor-pointer hover:bg-pink-50" onclick="navigateMonth(-1)" type="button">&lt;</button>
-              <span class="font-bold text-sm text-[#b3006b]" id="calendar-month-year-title">Octubre 2026</span>
-              <button class="p-1.5 rounded-lg bg-white border border-pink-200 text-[#b3006b] font-bold active:scale-95 cursor-pointer hover:bg-pink-50" onclick="navigateMonth(1)" type="button">&gt;</button>
+              <button id="btn-prev-month" class="p-1.5 rounded-lg bg-white border border-pink-200 text-[#b3006b] font-bold active:scale-95 cursor-pointer hover:bg-pink-50 disabled:opacity-40 disabled:cursor-not-allowed" onclick="navigateMonth(-1)" type="button">&lt;</button>
+              <span class="font-bold text-sm text-[#b3006b]" id="calendar-month-year-title">--</span>
+              <button id="btn-next-month" class="p-1.5 rounded-lg bg-white border border-pink-200 text-[#b3006b] font-bold active:scale-95 cursor-pointer hover:bg-pink-50 disabled:opacity-40 disabled:cursor-not-allowed" onclick="navigateMonth(1)" type="button">&gt;</button>
             </div>
             <div class="grid grid-cols-7 gap-1 text-center font-bold text-[10px] text-slate-400 py-1">
               <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
             </div>
             <div class="grid grid-cols-7 gap-1 text-center font-sans-alt text-xs" id="calendar-days-grid"></div>
+            <div class="flex items-center justify-center gap-3 pt-1 text-[10px] text-slate-500 font-semibold">
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full ring-2 ring-[#b3006b] inline-block"></span> Hoy</span>
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-400 inline-block"></span> Bloqueado</span>
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span> Lleno</span>
+            </div>
           </div>
 
           <div class="space-y-1.5 pt-1">
@@ -589,21 +873,24 @@
         </section>
 
         <section class="bg-white/95 backdrop-blur-md rounded-2xl p-3.5 border border-pink-100 shadow-xs space-y-3">
-          <h3 class="text-sm font-bold text-slate-900">4. Datos del Cliente</h3>
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-900">4. Datos del Cliente</h3>
+            <span class="text-[10px] text-slate-400 font-semibold">* Campos requeridos</span>
+          </div>
           <div class="grid grid-cols-2 gap-2 font-sans-alt">
             <div>
               <label class="block text-[11px] font-bold text-slate-600 mb-1" for="inp-nombre">Nombre *</label>
-              <input class="w-full bg-slate-50 border border-pink-200/80 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#b3006b] transition-colors" id="inp-nombre" type="text" value="Valeria">
+              <input class="w-full bg-slate-50 border border-pink-200/80 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#b3006b] transition-colors" id="inp-nombre" type="text" placeholder="Ej: María" autocomplete="given-name">
             </div>
             <div>
               <label class="block text-[11px] font-bold text-slate-600 mb-1" for="inp-apellido">Apellido *</label>
-              <input class="w-full bg-slate-50 border border-pink-200/80 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#b3006b] transition-colors" id="inp-apellido" type="text" value="Morales">
+              <input class="w-full bg-slate-50 border border-pink-200/80 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#b3006b] transition-colors" id="inp-apellido" type="text" placeholder="Ej: González" autocomplete="family-name">
             </div>
           </div>
           <div class="font-sans-alt">
             <label class="block text-[11px] font-bold text-slate-600 mb-1" for="inp-phone">Teléfono / WhatsApp *</label>
-            <input class="w-full bg-slate-50 border border-pink-200/80 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#b3006b] transition-colors" id="inp-phone" placeholder="Ej: 0412-1234567" type="tel" maxlength="12" oninput="formatPhoneNumber(this)" value="0412-8765432">
-            <span class="text-[10px] text-slate-400 mt-0.5 block">Formato automático (Ej: 0412-1234567)</span>
+            <input class="w-full bg-slate-50 border border-pink-200/80 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#b3006b] transition-colors" id="inp-phone" placeholder="Ej: 0412-1234567" type="tel" maxlength="12" autocomplete="tel" oninput="formatPhoneNumber(this)">
+            <span class="text-[10px] text-slate-400 mt-0.5 block">Te confirmaremos tu cita a este WhatsApp (Ej: 0412-1234567)</span>
           </div>
         </section>
 
@@ -626,6 +913,9 @@
               <span class="text-[11px]">USDT</span>
             </button>
           </div>
+          <p id="payment-method-hint" class="text-[11px] text-slate-500 bg-pink-50/60 border border-pink-100 rounded-xl px-3 py-2 leading-snug">
+            💵 Pagas en efectivo al finalizar tu servicio.
+          </p>
         </section>
 
         <section class="bg-white rounded-2xl p-3.5 border border-pink-100 shadow-xs space-y-2.5">
@@ -636,12 +926,16 @@
               <span class="font-bold text-slate-900" id="summary-service-usd">$13.00</span>
             </div>
             <div class="flex items-center justify-between text-slate-600">
+              <span>Fecha y Hora:</span>
+              <span class="font-bold text-slate-900 text-right" id="summary-datetime-tag">Por seleccionar</span>
+            </div>
+            <div class="flex items-center justify-between text-slate-600">
               <span>Tiempo Estimado:</span>
               <span class="font-bold text-[#b3006b]" id="summary-duration-tag">90 min</span>
             </div>
             <div class="flex items-center justify-between text-slate-600">
               <span>Modalidad:</span>
-              <span class="font-bold text-[#b3006b]" id="summary-modality-tag">Estudio Caucagua Viamar</span>
+              <span class="font-bold text-[#b3006b] text-right" id="summary-modality-tag">Estudio Caucagua Viamar</span>
             </div>
             <div class="flex items-center justify-between text-slate-600">
               <span>Método de Pago:</span>
@@ -692,7 +986,36 @@
 
     <!-- ================= PESTAÑA 3: MIS CITAS ================= -->
     <div id="tab-citas" class="tab-content hidden w-full px-4 pt-3.5 space-y-4 font-sans-alt">
-      <div id="admin-login-screen" class="w-full bg-white rounded-3xl p-6 border border-pink-100 shadow-sm space-y-4 text-center mt-6">
+
+      <!-- Vista de Clienta: Sus propias citas en tiempo real -->
+      <section id="client-appointments-section" class="space-y-4">
+        <div class="bg-white/95 backdrop-blur-md rounded-2xl p-3.5 border border-pink-100 shadow-xs flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#b3006b] to-pink-500 flex items-center justify-center text-white shadow-sm shrink-0">
+              <span class="material-symbols-outlined text-[18px]">event_note</span>
+            </div>
+            <div>
+              <h2 class="text-sm font-bold text-slate-900 leading-tight">Mis Citas</h2>
+              <p class="text-[11px] text-slate-500">Estado en tiempo real de tus reservas</p>
+            </div>
+          </div>
+          <button type="button" onclick="switchTab('agenda')" class="px-3 py-1.5 rounded-xl bg-pink-50 border border-pink-200 text-[#b3006b] text-[11px] font-bold hover:bg-pink-100 active:scale-95 transition-all cursor-pointer">
+            + Nueva
+          </button>
+        </div>
+
+        <div id="client-appointments-list" class="flex flex-col gap-3"></div>
+
+        <div class="pt-3 text-center">
+          <button type="button" onclick="showAdminLoginScreen()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold text-slate-400 hover:text-[#b3006b] transition-colors cursor-pointer">
+            <span class="material-symbols-outlined text-[14px]">lock</span>
+            <span>Acceso Administradora</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Pantalla de Login Admin -->
+      <div id="admin-login-screen" class="hidden w-full bg-white rounded-3xl p-6 border border-pink-100 shadow-sm space-y-4 text-center mt-4">
         <div class="w-14 h-14 bg-pink-50 text-[#b3006b] rounded-2xl mx-auto flex items-center justify-center shadow-xs">
           <span class="material-symbols-outlined text-[28px]">lock</span>
         </div>
@@ -701,11 +1024,17 @@
           <p class="text-xs text-slate-500">Ingresa tu clave de acceso para gestionar las citas y la agenda del estudio.</p>
         </div>
         <div class="space-y-3 pt-2">
-          <div>
-            <input class="w-full bg-slate-50 border border-pink-200/80 rounded-xl px-4 py-3 text-sm text-center text-slate-900 focus:outline-none focus:border-[#b3006b] transition-colors tracking-widest font-bold" id="admin-pin-input" placeholder="••••••••" type="password">
+          <div class="relative">
+            <input class="w-full bg-slate-50 border border-pink-200/80 rounded-xl px-4 py-3 pr-11 text-sm text-center text-slate-900 focus:outline-none focus:border-[#b3006b] transition-colors tracking-widest font-bold" id="admin-pin-input" placeholder="••••••••" type="password" onkeydown="if (event.key === 'Enter') handleAdminLogin()">
+            <button type="button" onclick="toggleAdminPinVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#b3006b] p-1 cursor-pointer" title="Mostrar u ocultar clave">
+              <span class="material-symbols-outlined text-[18px]" id="admin-pin-eye-icon">visibility</span>
+            </button>
           </div>
           <button class="w-full py-3 px-6 rounded-xl bg-[#b3006b] text-white font-bold text-sm shadow-md active:scale-95 transition-all cursor-pointer hover:bg-[#99005a]" onclick="handleAdminLogin()" type="button">
             Iniciar Sesión 🔓
+          </button>
+          <button type="button" onclick="hideAdminLoginScreen()" class="w-full py-2 text-xs font-bold text-slate-500 hover:text-slate-800 cursor-pointer">
+            ← Volver a Mis Citas
           </button>
         </div>
       </div>
@@ -745,18 +1074,34 @@
             <button onclick="setAppointmentsFilter('pendiente', this)" class="filter-btn px-3 py-1 rounded-full text-xs font-bold bg-pink-50 text-slate-600 border border-pink-200 shrink-0 cursor-pointer">Pendientes</button>
             <button onclick="setAppointmentsFilter('confirmada', this)" class="filter-btn px-3 py-1 rounded-full text-xs font-bold bg-pink-50 text-slate-600 border border-pink-200 shrink-0 cursor-pointer">Confirmadas</button>
             <button onclick="setAppointmentsFilter('completada', this)" class="filter-btn px-3 py-1 rounded-full text-xs font-bold bg-pink-50 text-slate-600 border border-pink-200 shrink-0 cursor-pointer">Completadas</button>
+            <button onclick="setAppointmentsFilter('bloqueado', this)" class="filter-btn px-3 py-1 rounded-full text-xs font-bold bg-pink-50 text-slate-600 border border-pink-200 shrink-0 cursor-pointer">Bloqueos</button>
           </div>
 
           <div class="pt-2 border-t border-pink-100 grid grid-cols-3 gap-2">
             <button class="w-full bg-pink-50 border border-pink-200 text-[#b3006b] text-[11px] font-bold py-2 px-2 rounded-xl active:scale-95 transition-transform cursor-pointer hover:bg-pink-100/70" onclick="openBlockDayModal()" type="button">
               Bloquear Día
             </button>
-            <button class="w-full bg-pink-50 border border-pink-200 text-[#b3006b] text-[11px] font-bold py-2 px-2 rounded-xl active:scale-95 transition-transform cursor-pointer hover:bg-pink-100/70" onclick="promptBlockSchedule()" type="button">
+            <button class="w-full bg-pink-50 border border-pink-200 text-[#b3006b] text-[11px] font-bold py-2 px-2 rounded-xl active:scale-95 transition-transform cursor-pointer hover:bg-pink-100/70" onclick="openBlockScheduleModal()" type="button">
               Bloquear Horario
             </button>
-            <button class="w-full bg-pink-50 border border-pink-200 text-[#b3006b] text-[11px] font-bold py-2 px-2 rounded-xl active:scale-95 transition-transform cursor-pointer hover:bg-pink-100/70" onclick="promptEditBcv()" type="button">
+            <button class="w-full bg-pink-50 border border-pink-200 text-[#b3006b] text-[11px] font-bold py-2 px-2 rounded-xl active:scale-95 transition-transform cursor-pointer hover:bg-pink-100/70" onclick="openEditBcvModal()" type="button">
               Ajustar BCV
             </button>
+          </div>
+
+          <div id="admin-push-status-card" class="pt-2 border-t border-pink-100 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <span class="text-[11px] font-extrabold text-slate-800 block">Alertas fuera de la app (Push)</span>
+              <span id="admin-push-status-text" class="text-[10px] text-slate-500 block truncate">Verificando estado...</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="btn-admin-push-test" type="button" onclick="testPushNotificationLocal()" class="hidden px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold active:scale-95 transition-all cursor-pointer" title="Enviar aviso de prueba">
+                Probar
+              </button>
+              <button id="btn-admin-push-action" type="button" onclick="requestSystemNotifications(true)" class="px-3 py-1.5 rounded-xl bg-[#b3006b] hover:bg-[#99005a] text-white text-[11px] font-bold active:scale-95 transition-all cursor-pointer">
+                Activar 🔔
+              </button>
+            </div>
           </div>
         </div>
 
@@ -772,7 +1117,7 @@
             <span class="material-symbols-outlined ig-nav-icon text-[23px] leading-none">home</span>
             <span class="text-[10px] leading-tight nav-text font-sans-alt">Inicio</span>
           </button>
-          <button class="nav-tab-btn flex flex-col items-center justify-center gap-0.5 h-full rounded-full active:scale-95 transition-transform cursor-pointer" id="nav-btn-agendar" onclick="switchTab('agenda')" type="button">
+          <button class="nav-tab-btn flex flex-col items-center justify-center gap-0.5 h-full rounded-full active:scale-95 transition-transform cursor-pointer" id="nav-btn-agenda" onclick="switchTab('agenda')" type="button">
             <span class="material-symbols-outlined ig-nav-icon text-[23px] leading-none">add_box</span>
             <span class="text-[10px] leading-tight nav-text font-sans-alt">Agendar</span>
           </button>
@@ -792,15 +1137,33 @@
   <script>
     const SUPABASE_URL = "https://ecpfdrxzddznwccvylgb.supabase.co";
     const SUPABASE_KEY = "sb_publishable_XR2hC2rItoyRhGuD6DMvQQ_vmgx1_2v";
+    const VAPID_PUBLIC_KEY = "BDYctp08OueA5fz9h0RxXcSqphkwXDjmuBKkJq1fYLrhdBJZbBhukH03AO1W44loT73N9NYZOLccunN_CoGtFgE";
     const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    let TASA_BCV = 887.30;              
-    let ADMIN_PIN = "Lasy27**";         
-    
+    let swRegistration = null;
+
+    const CLIENT_PROFILE_KEY = "carolinas_client_profile";
+    const CLIENT_APPTS_KEY = "carolinas_client_appointments";
+    const MANUAL_BCV_KEY = "carolinas_manual_bcv";
+
+    const MONTH_NAMES_ES = [
+      "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+      "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+    ];
+    const MONTH_NAMES_SHORT = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+
+    let TASA_BCV = 887.30;
+    let ADMIN_PIN = "Lasy27**";
+
     let isAdminAuthenticated = localStorage.getItem("carolinas_admin_auth") === "true";
+    let showingAdminLogin = false;
+    let pendingDeleteId = null;
 
     let toastTimer = null;
-    let currentService = { name: "Nivelación", price: 13.00, durationMin: 90, id: "service-nivelacion" };
+    const RETIRO_SERVICE = { name: "Retiro", price: 2.00, durationMin: 30, id: "service-retiro" };
+    let selectedRetiro = false;
+    let selectedMainService = { name: "Nivelación", price: 13.00, durationMin: 90, id: "service-nivelacion" };
+    let currentService = { ...selectedMainService };
     let selectedModality = "Estudio Caucagua Viamar";
     let modalityFee = 0.00;
     let selectedTime = "";
@@ -811,19 +1174,153 @@
     let uploadedFileType = null;
     let currentScale = 1.0;
 
-    const monthYears = [
-      { month: 9, year: 2026, name: "Octubre 2026" },
-      { month: 10, year: 2026, name: "Noviembre 2026" },
-      { month: 11, year: 2026, name: "Diciembre 2026" },
-      { month: 0, year: 2027, name: "Enero 2027" }
-    ];
-    let currentMonthIndex = 0;
-    let selectedDayNum = 15;
-    let selectedDate = "15 de Oct, 2026";
+    function buildDynamicMonths(monthCount = 6) {
+      const now = new Date();
+      const baseYear = now.getFullYear();
+      const baseMonth = now.getMonth();
+      const list = [];
+      for (let i = 0; i < monthCount; i++) {
+        const d = new Date(baseYear, baseMonth + i, 1);
+        list.push({
+          month: d.getMonth(),
+          year: d.getFullYear(),
+          name: `${MONTH_NAMES_ES[d.getMonth()]} ${d.getFullYear()}`
+        });
+      }
+      return list;
+    }
+
+    function formatAppDate(year, monthIdx, day) {
+      return `${day} de ${MONTH_NAMES_SHORT[monthIdx]}, ${year}`;
+    }
+
+    function getInitialBookingDate() {
+      const now = new Date();
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      const target = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      if (nowMin >= 1020) {
+        target.setDate(target.getDate() + 1);
+      }
+      return target;
+    }
+
+    const monthYears = buildDynamicMonths(6);
+    const initialDateObj = getInitialBookingDate();
+    let currentMonthIndex = Math.max(
+      0,
+      monthYears.findIndex(m => m.year === initialDateObj.getFullYear() && m.month === initialDateObj.getMonth())
+    );
+    let selectedDayNum = initialDateObj.getDate();
+    let selectedDate = formatAppDate(
+      monthYears[currentMonthIndex].year,
+      monthYears[currentMonthIndex].month,
+      selectedDayNum
+    );
 
     let appointmentsDatabase = [];
     let knownAppointmentIds = new Set();
     let initialAppointmentsLoaded = false;
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getClientSavedAppointments() {
+      try {
+        const raw = localStorage.getItem(CLIENT_APPTS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveClientAppointmentSnapshot(apt) {
+      const existing = getClientSavedAppointments().filter(item => item.id !== apt.id);
+      const snapshot = {
+        id: apt.id,
+        cliente: apt.cliente,
+        phone: apt.phone,
+        service: apt.service,
+        modality: apt.modality,
+        date: apt.date,
+        raw_date_str: apt.raw_date_str,
+        start_time_min: apt.start_time_min,
+        duration_min: apt.duration_min,
+        payment: apt.payment,
+        total_usd: apt.total_usd,
+        status: apt.status
+      };
+      existing.unshift(snapshot);
+      try {
+        localStorage.setItem(CLIENT_APPTS_KEY, JSON.stringify(existing.slice(0, 20)));
+      } catch (_) {}
+    }
+
+    function loadClientProfile() {
+      try {
+        const raw = localStorage.getItem(CLIENT_PROFILE_KEY);
+        if (!raw) return;
+        const profile = JSON.parse(raw);
+        if (profile.nombre && document.getElementById("inp-nombre")) {
+          document.getElementById("inp-nombre").value = profile.nombre;
+        }
+        if (profile.apellido && document.getElementById("inp-apellido")) {
+          document.getElementById("inp-apellido").value = profile.apellido;
+        }
+        if (profile.phone && document.getElementById("inp-phone")) {
+          document.getElementById("inp-phone").value = profile.phone;
+        }
+        if (profile.direccion && document.getElementById("inp-direccion")) {
+          document.getElementById("inp-direccion").value = profile.direccion;
+        }
+      } catch (_) {}
+    }
+
+    function saveClientProfile(nombre, apellido, phone, direccion) {
+      try {
+        const prev = JSON.parse(localStorage.getItem(CLIENT_PROFILE_KEY) || "{}");
+        localStorage.setItem(CLIENT_PROFILE_KEY, JSON.stringify({
+          nombre: nombre || prev.nombre || "",
+          apellido: apellido || prev.apellido || "",
+          phone: phone || prev.phone || "",
+          direccion: direccion || prev.direccion || ""
+        }));
+      } catch (_) {}
+    }
+
+    function parseAppDateParts(rawDateStr) {
+      if (!rawDateStr) return null;
+      const match = String(rawDateStr).match(/^(\d{1,2})\s+de\s+([A-Za-zÁÉÍÓÚáéíóú]{3}),\s*(\d{4})$/);
+      if (!match) return null;
+      const day = parseInt(match[1], 10);
+      const monthIdx = MONTH_NAMES_SHORT.findIndex(m => m.toLowerCase() === match[2].toLowerCase());
+      const year = parseInt(match[3], 10);
+      if (monthIdx < 0) return null;
+      return { year, month: monthIdx, day };
+    }
+
+    function buildGoogleCalendarUrl(apt) {
+      const parts = parseAppDateParts(apt.raw_date_str);
+      if (!parts) return "https://calendar.google.com";
+      const startMin = apt.start_time_min || 480;
+      const duration = apt.duration_min || 60;
+      const startDate = new Date(parts.year, parts.month, parts.day, Math.floor(startMin / 60), startMin % 60);
+      const endDate = new Date(startDate.getTime() + duration * 60000);
+      const fmt = (d) => {
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+      };
+      const title = `Cita en Carolina's Studio — ${apt.service}`;
+      const details = `Servicio: ${apt.service}\nModalidad: ${apt.modality || 'Estudio Caucagua Viamar'}\nMétodo de pago: ${apt.payment || 'Por acordar'}\nTotal: $${parseFloat(apt.total_usd || 0).toFixed(2)}`;
+      const location = apt.modality || "Estudio Caucagua Viamar";
+      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${fmt(startDate)}/${fmt(endDate)}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(location)}`;
+    }
 
     function formatClientWhatsAppNumber(rawPhone) {
       if (!rawPhone) return "";
@@ -875,108 +1372,369 @@
       return `data:image/svg+xml,${encodeURIComponent(svg)}`;
     }
 
-    function attachPinkManifest() {
-      const manifestLink = document.getElementById("dynamic-manifest");
-      if (!manifestLink) return;
-      const pinkIcon = buildPinkIconDataUri(0);
-      const manifestObj = {
-        name: "Carolina's Studio",
-        short_name: "Carolina's",
-        start_url: "./",
-        display: "standalone",
-        background_color: "#fff7fb",
-        theme_color: "#b3006b",
-        icons: [
-          { src: pinkIcon, sizes: "192x192", type: "image/svg+xml", purpose: "any" },
-          { src: pinkIcon, sizes: "512x512", type: "image/svg+xml", purpose: "any" }
-        ]
-      };
-      const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-      manifestLink.href = URL.createObjectURL(blob);
+    function urlBase64ToUint8Array(base64String) {
+      const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+      const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+      const rawData = window.atob(base64);
+      const outputArray = new Uint8Array(rawData.length);
+      for (let i = 0; i < rawData.length; ++i) {
+        outputArray[i] = rawData.charCodeAt(i);
+      }
+      return outputArray;
+    }
+
+    function isIosNotStandalone() {
+      const ua = navigator.userAgent || '';
+      const isIos = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      return isIos && !isStandalone;
+    }
+
+    async function registerServiceWorker() {
+      if (!('serviceWorker' in navigator)) return null;
+      try {
+        swRegistration = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+        await navigator.serviceWorker.ready;
+        navigator.serviceWorker.addEventListener('message', (event) => {
+          if (event.data && event.data.type === 'OPEN_ADMIN_CITAS') {
+            fetchAppointmentsFromSupabase();
+            switchTab('citas');
+          }
+        });
+        if (isAdminAuthenticated) {
+          await syncAdminPushStatus();
+        }
+        return swRegistration;
+      } catch (err) {
+        console.warn('[SW] No se pudo registrar Service Worker:', err);
+        return null;
+      }
+    }
+
+    async function getActiveSwRegistration() {
+      if (swRegistration) return swRegistration;
+      if (!('serviceWorker' in navigator)) return null;
+      try {
+        swRegistration = await navigator.serviceWorker.ready;
+        return swRegistration;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function syncAdminPushStatus() {
+      const statusText = document.getElementById('admin-push-status-text');
+      const actionBtn = document.getElementById('btn-admin-push-action');
+      const testBtn = document.getElementById('btn-admin-push-test');
+      const bellIcon = document.getElementById('notif-bell-icon');
+
+      if (!('Notification' in window) || !('serviceWorker' in navigator) || !('PushManager' in window)) {
+        if (statusText) {
+          statusText.textContent = isIosNotStandalone()
+            ? 'En iPhone: agrégala a Pantalla de Inicio primero'
+            : 'Este navegador no soporta Push en segundo plano';
+        }
+        if (actionBtn) actionBtn.textContent = 'Info';
+        if (testBtn) testBtn.classList.add('hidden');
+        return;
+      }
+
+      const reg = await getActiveSwRegistration();
+      const sub = reg ? await reg.pushManager.getSubscription().catch(() => null) : null;
+      const isActive = Notification.permission === 'granted' && Boolean(sub);
+
+      if (bellIcon) {
+        bellIcon.textContent = isActive ? 'notifications_active' : 'notifications';
+      }
+
+      if (statusText) {
+        if (isActive) {
+          statusText.textContent = 'Activo en este teléfono ✅ (recibes avisos con la app cerrada)';
+          statusText.className = 'text-[10px] text-emerald-600 font-semibold block truncate';
+        } else if (Notification.permission === 'denied') {
+          statusText.textContent = 'Bloqueado en ajustes del navegador';
+          statusText.className = 'text-[10px] text-rose-600 font-semibold block truncate';
+        } else {
+          statusText.textContent = 'Desactivado — actívalo para recibir avisos afuera';
+          statusText.className = 'text-[10px] text-slate-500 block truncate';
+        }
+      }
+
+      if (actionBtn) {
+        actionBtn.textContent = isActive ? 'Re-vincular' : 'Activar 🔔';
+        actionBtn.className = isActive
+          ? 'px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold active:scale-95 transition-all cursor-pointer'
+          : 'px-3 py-1.5 rounded-xl bg-[#b3006b] hover:bg-[#99005a] text-white text-[11px] font-bold active:scale-95 transition-all cursor-pointer';
+      }
+
+      if (testBtn) {
+        testBtn.classList.toggle('hidden', !isActive);
+      }
+    }
+
+    async function subscribeAdminToWebPush(manualClick = false) {
+      if (!isAdminAuthenticated) return false;
+
+      if (isIosNotStandalone()) {
+        if (manualClick) {
+          showMiniNotification('En iPhone: toca Compartir → "Agregar a inicio" y ábrela desde el ícono para activar Push.');
+        }
+        await syncAdminPushStatus();
+        return false;
+      }
+
+      if (!('Notification' in window) || !('serviceWorker' in navigator) || !('PushManager' in window)) {
+        if (manualClick) showMiniNotification('Este navegador no soporta notificaciones Push en segundo plano.');
+        await syncAdminPushStatus();
+        return false;
+      }
+
+      if (Notification.permission === 'denied') {
+        if (manualClick) showMiniNotification('Notificaciones bloqueadas. Actívalas en los ajustes de tu navegador.');
+        await syncAdminPushStatus();
+        return false;
+      }
+
+      if (Notification.permission !== 'granted') {
+        const perm = await Notification.requestPermission();
+        if (perm !== 'granted') {
+          if (manualClick) showMiniNotification('Permiso de notificaciones no concedido.');
+          await syncAdminPushStatus();
+          return false;
+        }
+      }
+
+      const reg = (await getActiveSwRegistration()) || (await registerServiceWorker());
+      if (!reg) {
+        if (manualClick) showMiniNotification('No se pudo activar el Service Worker (requiere HTTPS o localhost).');
+        return false;
+      }
+
+      try {
+        let subscription = await reg.pushManager.getSubscription();
+        const appServerKey = urlBase64ToUint8Array(VAPID_PUBLIC_KEY);
+
+        if (subscription && manualClick) {
+          try {
+            await subscription.unsubscribe();
+          } catch (_) {}
+          subscription = null;
+        }
+
+        if (!subscription) {
+          subscription = await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: appServerKey
+          });
+        }
+
+        const subJson = subscription.toJSON();
+        const endpoint = subJson.endpoint;
+        const p256dh = subJson.keys && subJson.keys.p256dh;
+        const auth = subJson.keys && subJson.keys.auth;
+
+        if (!endpoint || !p256dh || !auth) {
+          throw new Error('Suscripción push incompleta.');
+        }
+
+        const { error } = await _supabase
+          .from('admin_push_subscriptions')
+          .upsert(
+            {
+              endpoint: endpoint,
+              p256dh: p256dh,
+              auth: auth,
+              user_agent: (navigator.userAgent || '').slice(0, 220),
+              updated_at: new Date().toISOString()
+            },
+            { onConflict: 'endpoint' }
+          );
+
+        if (error) {
+          console.error('[WebPush] Error guardando suscripción en Supabase:', error);
+          if (manualClick) {
+            showMiniNotification('Permiso concedido, pero falta crear la tabla admin_push_subscriptions en Supabase.');
+          }
+          await syncAdminPushStatus();
+          return false;
+        }
+
+        await syncAdminPushStatus();
+        if (manualClick) {
+          showMiniNotification('¡Notificaciones Push activadas! Recibirás avisos incluso con la app cerrada 🔔');
+        }
+        return true;
+      } catch (err) {
+        console.error('[WebPush] Error suscribiendo dispositivo:', err);
+        if (manualClick) {
+          showMiniNotification(`No se pudo activar Push: ${err.message || 'error del navegador'}`);
+        }
+        await syncAdminPushStatus();
+        return false;
+      }
+    }
+
+    async function unsubscribeAdminFromWebPush() {
+      try {
+        const reg = await getActiveSwRegistration();
+        if (!reg || !reg.pushManager) return;
+        const sub = await reg.pushManager.getSubscription();
+        if (!sub) return;
+        const endpoint = sub.endpoint;
+        await sub.unsubscribe();
+        if (endpoint) {
+          await _supabase.from('admin_push_subscriptions').delete().eq('endpoint', endpoint);
+        }
+      } catch (_) {}
+    }
+
+    async function testPushNotificationLocal() {
+      const reg = await getActiveSwRegistration();
+      if (reg && Notification.permission === 'granted') {
+        try {
+          await reg.showNotification("💅 Prueba de Carolina's Studio", {
+            body: '¡Así te llegarán las nuevas citas directo a tu teléfono!',
+            icon: './icon-192.png',
+            badge: './badge-96.png',
+            tag: 'carolinas-test-notif',
+            renotify: true,
+            vibrate: [200, 100, 200],
+            data: { url: './?tab=citas' }
+          });
+          showMiniNotification('Notificación de prueba enviada al sistema 🔔');
+          return;
+        } catch (_) {}
+      }
+      showMiniNotification('Activa las notificaciones primero para enviar una prueba.');
     }
 
     async function requestSystemNotifications(manualClick = false) {
-      if (!("Notification" in window)) {
-        if (manualClick) showMiniNotification("Este navegador no soporta notificaciones nativas.");
-        return;
-      }
-      if (Notification.permission === "granted") {
-        updateBellButtonState();
-        if (manualClick) showMiniNotification("Notificaciones activas en el ícono y navegador 🔔");
-        return;
-      }
-      if (Notification.permission !== "denied") {
-        const perm = await Notification.requestPermission();
-        updateBellButtonState();
-        if (perm === "granted") {
-          showMiniNotification("¡Notificaciones activadas! Recibirás alertas dentro y fuera del sitio.");
-        } else if (manualClick) {
-          showMiniNotification("Permiso de notificaciones no concedido.");
-        }
-      } else if (manualClick) {
-        showMiniNotification("Activa las notificaciones desde los ajustes del navegador.");
-      }
+      await subscribeAdminToWebPush(manualClick);
     }
 
     function updateBellButtonState() {
-      const bellIcon = document.getElementById("notif-bell-icon");
-      if (!bellIcon || !("Notification" in window)) return;
-      bellIcon.textContent = Notification.permission === "granted" ? "notifications_active" : "notifications";
+      syncAdminPushStatus();
     }
 
-    function triggerWebBookingNotification(apt) {
+    async function triggerWebBookingNotification(apt) {
       const title = "💅 Nueva Cita Agendada";
       const body = `${apt.cliente} • ${apt.service} (${apt.date})`;
-      if ("Notification" in window && Notification.permission === "granted") {
+      if (!("Notification" in window) || Notification.permission !== "granted") return;
+
+      const reg = await getActiveSwRegistration();
+      if (reg && reg.showNotification) {
         try {
-          const n = new Notification(title, {
+          await reg.showNotification(title, {
             body: body,
-            icon: buildPinkIconDataUri(1),
-            badge: buildPinkIconDataUri(1),
-            tag: apt.id
+            icon: './icon-192.png',
+            badge: './badge-96.png',
+            tag: apt.id,
+            renotify: false,
+            vibrate: [200, 100, 200],
+            data: { url: './?tab=citas' }
           });
-          n.onclick = () => {
-            window.focus();
-            switchTab('citas');
-          };
+          return;
         } catch (_) {}
       }
+
+      try {
+        const n = new Notification(title, {
+          body: body,
+          icon: './icon-192.png',
+          badge: './badge-96.png',
+          tag: apt.id
+        });
+        n.onclick = () => {
+          window.focus();
+          switchTab('citas');
+        };
+      } catch (_) {}
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-      attachPinkManifest();
-      updateBellButtonState();
+      registerServiceWorker();
 
       if (localStorage.getItem("carolinas_dark_mode") === "true") {
         document.body.classList.add("dark-mode");
         const icon = document.getElementById("dark-mode-icon");
-        if(icon) icon.textContent = "light_mode";
+        if (icon) icon.textContent = "light_mode";
       }
 
+      loadClientProfile();
+      populateBlockScheduleSelects();
+      syncAdminUI();
       obtenerTasaBCV();
       syncMaintenanceUI();
-      switchTab('inicio');
+      updateSelectedDateText();
+      updatePaymentHint();
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const initialTab = urlParams.get('tab') === 'citas' ? 'citas' : (urlParams.get('tab') === 'agenda' ? 'agenda' : 'inicio');
+      switchTab(initialTab, true);
+
       renderCalendar();
+      calculateAvailableTimeSlots();
       fetchAppointmentsFromSupabase();
       subscribeToRealtime();
     });
 
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeDesignModal();
+        closeBlockDayModal();
+        closeBlockScheduleModal();
+        closeEditBcvModal();
+        closeDeleteConfirmModal();
+      }
+    });
+
+    function syncAdminUI() {
+      const notifBtn = document.getElementById("btn-enable-notifs");
+      const modeBadge = document.getElementById("header-mode-badge");
+      const modeIcon = document.getElementById("header-mode-icon");
+      const modeText = document.getElementById("header-mode-text");
+
+      if (notifBtn) {
+        notifBtn.classList.toggle("hidden", !isAdminAuthenticated);
+      }
+
+      if (modeBadge && modeIcon && modeText) {
+        if (isAdminAuthenticated) {
+          modeIcon.textContent = "admin_panel_settings";
+          modeText.textContent = "Modo Admin";
+          modeBadge.className = "inline-flex items-center gap-1 px-2.5 py-0.5 bg-emerald-100 text-emerald-800 rounded-full text-[10px] font-bold hover:bg-emerald-200 active:scale-95 transition-all cursor-pointer";
+        } else {
+          modeIcon.textContent = "person";
+          modeText.textContent = "Modo Cliente";
+          modeBadge.className = "inline-flex items-center gap-1 px-2 py-0.5 bg-pink-100/80 rounded-full text-[10px] font-bold text-[#b3006b] hover:bg-pink-200/80 active:scale-95 transition-all cursor-pointer";
+        }
+      }
+
+      if (isAdminAuthenticated) {
+        syncAdminPushStatus();
+      }
+      updatePendingBadge();
+    }
+
     function updatePendingBadge() {
-      const pendingCount = appointmentsDatabase.filter(a => a.status === 'pendiente').length;
+      const pendingCount = isAdminAuthenticated
+        ? appointmentsDatabase.filter(a => a.status === 'pendiente').length
+        : 0;
+
       const dot = document.getElementById("pending-badge-dot");
       if (dot) {
         dot.classList.toggle("hidden", pendingCount <= 0);
       }
 
-      const iconWithBadge = buildPinkIconDataUri(pendingCount);
+      const alertBtn = document.getElementById("floating-booking-alert");
+      if (alertBtn && !isAdminAuthenticated) {
+        alertBtn.classList.add("hidden");
+      }
+
+      const iconWithBadge = pendingCount > 0 ? buildPinkIconDataUri(pendingCount) : './icon-192.png';
       const favicon = document.getElementById("dynamic-favicon");
       if (favicon) {
         favicon.href = iconWithBadge;
-      }
-
-      const appleIcon = document.getElementById("dynamic-apple-icon");
-      if (appleIcon) {
-        appleIcon.href = iconWithBadge;
       }
 
       document.title = pendingCount > 0
@@ -1006,7 +1764,7 @@
     }
 
     function isMaintenanceSelected() {
-      return currentService.name === "Mantenimiento";
+      return Boolean(selectedMainService && selectedMainService.name === "Mantenimiento");
     }
 
     function syncMaintenanceUI() {
@@ -1033,26 +1791,31 @@
       input.value = value;
     }
 
-    function openDesignModal(fileUrl, fileType) {
+    function openDesignModal(fileUrl, fileType, customTitle) {
       const modal = document.getElementById('design-modal');
       const imgPreview = document.getElementById('modal-img-preview');
       const videoPreview = document.getElementById('modal-video-preview');
+      const titleEl = document.getElementById('design-modal-title');
+      const zoomBar = document.getElementById('design-modal-zoom-bar');
       
       if (!modal || !imgPreview || !videoPreview) return;
 
       currentScale = 1.0;
       imgPreview.style.transform = `scale(${currentScale})`;
+      if (titleEl) titleEl.textContent = customTitle || "Diseño de Referencia";
 
       if (fileType === 'image' || (!fileType && !fileUrl.endsWith('.mp4'))) {
         imgPreview.src = fileUrl;
         imgPreview.classList.remove('hidden');
         videoPreview.classList.add('hidden');
+        if (zoomBar) zoomBar.classList.remove('hidden');
         videoPreview.pause();
         videoPreview.src = "";
       } else {
         videoPreview.src = fileUrl;
         videoPreview.classList.remove('hidden');
         imgPreview.classList.add('hidden');
+        if (zoomBar) zoomBar.classList.add('hidden');
         imgPreview.src = "";
       }
 
@@ -1165,7 +1928,18 @@
       document.getElementById('file-label-text').textContent = "Subir Foto o Video...";
     }
 
-    async function obtenerTasaBCV() {
+    async function obtenerTasaBCV(forceApi = false) {
+      const manualStored = !forceApi ? parseFloat(localStorage.getItem(MANUAL_BCV_KEY) || "") : NaN;
+      if (!forceApi && !isNaN(manualStored) && manualStored > 0) {
+        TASA_BCV = manualStored;
+        const tag = document.getElementById("global-bcv-tag");
+        if (tag) tag.textContent = `${TASA_BCV.toFixed(2)} Bs`;
+        updateSummary();
+        updatePaymentHint();
+        if (isAdminAuthenticated) updateAdminKPIs();
+        return;
+      }
+
       try {
         const response = await fetch('https://ve.dolarapi.com/v1/dolares/oficial');
         if (response.ok) {
@@ -1179,7 +1953,9 @@
         const tag = document.getElementById("global-bcv-tag");
         if (tag) tag.textContent = `${TASA_BCV.toFixed(2)} Bs`;
         updateSummary();
+        updatePaymentHint();
         if (isAdminAuthenticated) updateAdminKPIs();
+        renderClientAppointmentsList();
       }
     }
 
@@ -1190,7 +1966,7 @@
         .order('created_at', { ascending: false });
 
       if (!error && data) {
-        if (initialAppointmentsLoaded) {
+        if (initialAppointmentsLoaded && isAdminAuthenticated) {
           const brandNew = data.filter(item => item.status === 'pendiente' && !knownAppointmentIds.has(item.id));
           if (brandNew.length > 0) {
             const first = brandNew[0];
@@ -1205,6 +1981,7 @@
         updatePendingBadge();
         renderCalendar();
         calculateAvailableTimeSlots();
+        renderClientAppointmentsList();
         if (isAdminAuthenticated) {
           renderAppointmentsList();
           updateAdminKPIs();
@@ -1246,7 +2023,7 @@
       }
     }
 
-    function switchTab(tabId) {
+    function switchTab(tabId, skipScroll = false) {
       document.querySelectorAll('.tab-content').forEach(tab => {
         tab.classList.add('hidden');
         tab.classList.remove('block');
@@ -1261,25 +2038,9 @@
       if (tabId === 'citas') {
         const alertBtn = document.getElementById("floating-booking-alert");
         if (alertBtn) alertBtn.classList.add("hidden");
-
-        const loginScreen = document.getElementById('admin-login-screen');
-        const adminPanel = document.getElementById('admin-panel-content');
-
-        if (isAdminAuthenticated) {
-          if (loginScreen) loginScreen.classList.add('hidden');
-          if (adminPanel) {
-            adminPanel.classList.remove('hidden');
-            adminPanel.classList.add('flex');
-          }
-          renderAppointmentsList();
-          updateAdminKPIs();
-        } else {
-          if (loginScreen) loginScreen.classList.remove('hidden');
-          if (adminPanel) {
-            adminPanel.classList.add('hidden');
-            adminPanel.classList.remove('flex');
-          }
-        }
+        renderCitasTabView();
+      } else {
+        showingAdminLogin = false;
       }
 
       document.querySelectorAll('.nav-tab-btn').forEach(btn => {
@@ -1295,8 +2056,87 @@
       if (subtitle) {
         if (tabId === 'inicio') subtitle.innerText = 'INICIO & PORTAFOLIO';
         if (tabId === 'agenda') subtitle.innerText = 'AGENDAR CITA';
-        if (tabId === 'citas') subtitle.innerText = isAdminAuthenticated ? 'PANEL ADMINISTRADOR' : 'ACCESO ADMIN';
+        if (tabId === 'citas') {
+          if (isAdminAuthenticated) subtitle.innerText = 'PANEL ADMINISTRADOR';
+          else subtitle.innerText = showingAdminLogin ? 'ACCESO ADMIN' : 'MIS CITAS';
+        }
       }
+
+      if (!skipScroll) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderCitasTabView() {
+      const clientSection = document.getElementById('client-appointments-section');
+      const loginScreen = document.getElementById('admin-login-screen');
+      const adminPanel = document.getElementById('admin-panel-content');
+      const subtitle = document.getElementById('header-subtitle');
+
+      if (isAdminAuthenticated) {
+        if (clientSection) clientSection.classList.add('hidden');
+        if (loginScreen) loginScreen.classList.add('hidden');
+        if (adminPanel) {
+          adminPanel.classList.remove('hidden');
+          adminPanel.classList.add('flex');
+        }
+        if (subtitle) subtitle.innerText = 'PANEL ADMINISTRADOR';
+        renderAppointmentsList();
+        updateAdminKPIs();
+      } else if (showingAdminLogin) {
+        if (clientSection) clientSection.classList.add('hidden');
+        if (adminPanel) {
+          adminPanel.classList.add('hidden');
+          adminPanel.classList.remove('flex');
+        }
+        if (loginScreen) loginScreen.classList.remove('hidden');
+        if (subtitle) subtitle.innerText = 'ACCESO ADMIN';
+      } else {
+        if (loginScreen) loginScreen.classList.add('hidden');
+        if (adminPanel) {
+          adminPanel.classList.add('hidden');
+          adminPanel.classList.remove('flex');
+        }
+        if (clientSection) clientSection.classList.remove('hidden');
+        if (subtitle) subtitle.innerText = 'MIS CITAS';
+        renderClientAppointmentsList();
+      }
+    }
+
+    function openAdminAccess() {
+      if (isAdminAuthenticated) {
+        switchTab('citas');
+      } else {
+        showingAdminLogin = true;
+        switchTab('citas');
+        setTimeout(() => {
+          const pinInput = document.getElementById('admin-pin-input');
+          if (pinInput) pinInput.focus();
+        }, 120);
+      }
+    }
+
+    function showAdminLoginScreen() {
+      showingAdminLogin = true;
+      renderCitasTabView();
+      setTimeout(() => {
+        const pinInput = document.getElementById('admin-pin-input');
+        if (pinInput) pinInput.focus();
+      }, 100);
+    }
+
+    function hideAdminLoginScreen() {
+      showingAdminLogin = false;
+      renderCitasTabView();
+    }
+
+    function toggleAdminPinVisibility() {
+      const pinInput = document.getElementById('admin-pin-input');
+      const eyeIcon = document.getElementById('admin-pin-eye-icon');
+      if (!pinInput || !eyeIcon) return;
+      const isHidden = pinInput.type === 'password';
+      pinInput.type = isHidden ? 'text' : 'password';
+      eyeIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
     }
 
     function handleAdminLogin() {
@@ -1305,10 +2145,15 @@
 
       if (pinInput.value === ADMIN_PIN) {
         isAdminAuthenticated = true;
+        showingAdminLogin = false;
         localStorage.setItem("carolinas_admin_auth", "true");
+        syncAdminUI();
         requestSystemNotifications(false);
         showMiniNotification("¡Acceso concedido como Administradora!");
         pinInput.value = "";
+        pinInput.type = "password";
+        const eyeIcon = document.getElementById('admin-pin-eye-icon');
+        if (eyeIcon) eyeIcon.textContent = 'visibility';
         switchTab('citas');
       } else {
         showMiniNotification("Clave incorrecta. Inténtalo de nuevo.");
@@ -1317,22 +2162,124 @@
       }
     }
 
-    function handleAdminLogout() {
+    async function handleAdminLogout() {
+      await unsubscribeAdminFromWebPush();
       isAdminAuthenticated = false;
+      showingAdminLogin = false;
       localStorage.removeItem("carolinas_admin_auth");
+      syncAdminUI();
       showMiniNotification("Sesión de administración cerrada.");
       switchTab('citas');
     }
 
-    function selectService(name, price, durationMin, elementId) {
-      currentService = { name, price, durationMin, id: elementId };
-      document.querySelectorAll(".service-card").forEach(card => card.className = "service-card cursor-pointer p-3 rounded-2xl bg-white border border-pink-100 flex items-center justify-between shadow-xs");
-      const activeCard = document.getElementById(elementId);
-      if (activeCard) activeCard.className = "service-card cursor-pointer p-3 rounded-2xl bg-pink-50/70 border-2 border-[#b3006b] flex items-center justify-between shadow-xs";
-      
+    function rebuildCurrentService() {
+      if (selectedRetiro && selectedMainService) {
+        currentService = {
+          name: `Retiro + ${selectedMainService.name}`,
+          price: RETIRO_SERVICE.price + selectedMainService.price,
+          durationMin: RETIRO_SERVICE.durationMin + selectedMainService.durationMin,
+          id: selectedMainService.id
+        };
+      } else if (selectedRetiro) {
+        currentService = { ...RETIRO_SERVICE };
+      } else if (selectedMainService) {
+        currentService = { ...selectedMainService };
+      } else {
+        selectedMainService = { name: "Nivelación", price: 13.00, durationMin: 90, id: "service-nivelacion" };
+        currentService = { ...selectedMainService };
+      }
+    }
+
+    function applyServiceSelectionUI() {
+      rebuildCurrentService();
+
+      const activeIds = new Set();
+      if (selectedRetiro) activeIds.add(RETIRO_SERVICE.id);
+      if (selectedMainService) activeIds.add(selectedMainService.id);
+
+      document.querySelectorAll(".service-card").forEach(card => {
+        const isActive = activeIds.has(card.id);
+        card.className = isActive
+          ? "service-card cursor-pointer p-3 rounded-2xl bg-pink-50/70 border-2 border-[#b3006b] transition-all flex items-center justify-between shadow-xs"
+          : "service-card cursor-pointer p-3 rounded-2xl bg-white border border-pink-100 hover:border-pink-300 transition-all flex items-center justify-between shadow-xs";
+        const iconBox = card.querySelector(".service-icon-box");
+        if (iconBox) {
+          iconBox.className = isActive
+            ? "service-icon-box w-10 h-10 rounded-xl bg-[#b3006b] text-white flex items-center justify-center shrink-0"
+            : "service-icon-box w-10 h-10 rounded-xl bg-pink-50 text-[#b3006b] flex items-center justify-center shrink-0";
+        }
+      });
+
+      const badge = document.getElementById("service-selection-badge");
+      if (badge) {
+        if (selectedRetiro && selectedMainService) {
+          badge.textContent = "2 servicios combinados";
+          badge.className = "text-[11px] text-[#b3006b] font-sans-alt font-bold";
+        } else if (selectedRetiro) {
+          badge.textContent = "Retiro activo • +1 opcional";
+          badge.className = "text-[11px] text-[#b3006b] font-sans-alt font-bold";
+        } else {
+          badge.textContent = "Elige 1 opción";
+          badge.className = "text-[11px] text-slate-400 font-sans-alt font-semibold";
+        }
+      }
+
+      const comboNotice = document.getElementById("retiro-combo-notice");
+      const comboText = document.getElementById("retiro-combo-text");
+      if (comboNotice && comboText) {
+        comboNotice.classList.toggle("hidden", !selectedRetiro);
+        if (selectedRetiro && selectedMainService) {
+          comboText.textContent = `Combinando Retiro + ${selectedMainService.name} ($${currentService.price.toFixed(2)} • ${currentService.durationMin} min). Toca de nuevo cualquiera para quitarlo.`;
+        } else if (selectedRetiro) {
+          comboText.textContent = "Retiro seleccionado ($2.00). Si deseas, toca otro servicio abajo para agregarlo a la misma cita.";
+        }
+      }
+
       syncMaintenanceUI();
+      renderCalendar();
       calculateAvailableTimeSlots();
       updateSummary();
+      updatePaymentHint();
+    }
+
+    function bookFromPortfolio(name, price, durationMin, elementId) {
+      if (elementId === RETIRO_SERVICE.id) {
+        selectedRetiro = true;
+        selectedMainService = null;
+      } else {
+        selectedRetiro = false;
+        selectedMainService = { name, price, durationMin, id: elementId };
+      }
+      applyServiceSelectionUI();
+      switchTab('agenda');
+      showMiniNotification(
+        elementId === RETIRO_SERVICE.id
+          ? `Retiro seleccionado ($2.00). Puedes combinarlo con otro servicio ✨`
+          : `Servicio seleccionado: ${name} ($${price.toFixed(2)}) ✨`
+      );
+    }
+
+    function selectService(name, price, durationMin, elementId) {
+      if (elementId === RETIRO_SERVICE.id) {
+        if (!selectedRetiro) {
+          selectedRetiro = true;
+          selectedMainService = null;
+        } else if (selectedMainService) {
+          selectedRetiro = false;
+        }
+      } else {
+        if (selectedRetiro) {
+          if (selectedMainService && selectedMainService.id === elementId) {
+            selectedMainService = null;
+          } else {
+            selectedMainService = { name, price, durationMin, id: elementId };
+          }
+        } else {
+          selectedMainService = { name, price, durationMin, id: elementId };
+        }
+      }
+
+      applyServiceSelectionUI();
     }
 
     function selectModality(modalityName, fee, btn) {
@@ -1342,13 +2289,76 @@
       btn.className = "modality-btn py-3 px-3 rounded-xl border-2 border-[#b3006b] bg-pink-50/80 text-[#b3006b] flex flex-col items-center justify-center gap-1 active:scale-95 transition-all font-bold text-xs cursor-pointer";
       const tag = document.getElementById("summary-modality-tag");
       if (tag) tag.textContent = modalityName;
+
+      const addressBox = document.getElementById("domicilio-address-box");
+      if (addressBox) {
+        addressBox.classList.toggle("hidden", fee <= 0);
+        if (fee > 0) {
+          setTimeout(() => {
+            const addrInp = document.getElementById("inp-direccion");
+            if (addrInp && !addrInp.value) addrInp.focus();
+          }, 80);
+        }
+      }
+
       updateSummary();
+      updatePaymentHint();
     }
 
     function isDayBlocked(dateStr) {
       return appointmentsDatabase.some(
         a => a.raw_date_str === dateStr && a.status === 'bloqueado' && (a.duration_min >= 600 || a.service === 'Día Bloqueado')
       );
+    }
+
+    function isPastDate(year, monthIdx, day) {
+      const now = new Date();
+      const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const targetStart = new Date(year, monthIdx, day).getTime();
+      return targetStart < todayStart;
+    }
+
+    function isTodayDate(year, monthIdx, day) {
+      const now = new Date();
+      return now.getFullYear() === year && now.getMonth() === monthIdx && now.getDate() === day;
+    }
+
+    function getAvailableSlotsForDate(dateStr, durationMin, year, monthIdx, day) {
+      if (isDayBlocked(dateStr)) return [];
+
+      const workStart = 480;
+      const workEnd = 1080;
+      const step = 30;
+
+      const todayCheck = isTodayDate(year, monthIdx, day);
+      const now = new Date();
+      const minStartToday = now.getHours() * 60 + now.getMinutes() + 30;
+
+      const existingOnDay = appointmentsDatabase.filter(
+        a => a.raw_date_str === dateStr && (a.status === 'pendiente' || a.status === 'confirmada' || a.status === 'bloqueado')
+      );
+      const availableSlots = [];
+
+      for (let start = workStart; start + durationMin <= workEnd; start += step) {
+        if (todayCheck && start < minStartToday) continue;
+
+        const slotEnd = start + durationMin;
+        let hasCollision = false;
+        for (let appt of existingOnDay) {
+          const apptStart = appt.start_time_min || 480;
+          const apptEnd = apptStart + (appt.duration_min || 60);
+          if (start < apptEnd && slotEnd > apptStart) {
+            hasCollision = true;
+            break;
+          }
+        }
+
+        if (!hasCollision) {
+          availableSlots.push({ start, timeLabel: formatMinutesTo12h(start) });
+        }
+      }
+
+      return availableSlots;
     }
 
     function calculateAvailableTimeSlots() {
@@ -1359,49 +2369,44 @@
       container.innerHTML = "";
       if (badge) badge.textContent = `Duración: ${currentService.durationMin} min`;
 
+      const info = monthYears[currentMonthIndex];
+
       if (isDayBlocked(selectedDate)) {
-        container.innerHTML = `<p class="col-span-3 text-xs text-rose-600 font-bold py-2.5 px-2 text-center bg-rose-50 rounded-xl border border-rose-200">Este día está bloqueado por el estudio.</p>`;
+        container.innerHTML = `<p class="col-span-3 text-xs text-rose-600 font-bold py-2.5 px-2 text-center bg-rose-50 rounded-xl border border-rose-200">Este día está bloqueado por el estudio. Prueba otra fecha.</p>`;
         selectedTime = "";
+        updateSummaryDateTime();
         return;
       }
 
-      const workStart = 480; 
-      const workEnd = 1080;  
-      const step = 30;
-
-      const existingOnDay = appointmentsDatabase.filter(a => a.raw_date_str === selectedDate && (a.status === 'pendiente' || a.status === 'confirmada' || a.status === 'rechazada' || a.status === 'bloqueado'));
-      let availableSlots = [];
-
-      for (let start = workStart; start + currentService.durationMin <= workEnd; start += step) {
-        const slotEnd = start + currentService.durationMin;
-
-        let hasCollision = false;
-        for (let appt of existingOnDay) {
-          const apptStart = appt.start_time_min || 480;
-          const apptEnd = apptStart + (appt.duration_min || 60);
-
-          if (start < apptEnd && slotEnd > apptStart) {
-            hasCollision = true;
-            break;
-          }
-        }
-
-        if (!hasCollision) {
-          const timeLabel = formatMinutesTo12h(start);
-          availableSlots.push({ start, timeLabel });
-        }
+      if (isPastDate(info.year, info.month, selectedDayNum)) {
+        container.innerHTML = `<p class="col-span-3 text-xs text-slate-500 font-bold py-2.5 px-2 text-center bg-slate-50 rounded-xl border border-pink-100">Selecciona una fecha actual o futura.</p>`;
+        selectedTime = "";
+        updateSummaryDateTime();
+        return;
       }
+
+      const availableSlots = getAvailableSlotsForDate(
+        selectedDate,
+        currentService.durationMin,
+        info.year,
+        info.month,
+        selectedDayNum
+      );
 
       if (availableSlots.length === 0) {
-        container.innerHTML = `<p class="col-span-3 text-xs text-rose-500 font-bold py-2 text-center">No hay turnos disponibles para este servicio en esta fecha.</p>`;
+        container.innerHTML = `<p class="col-span-3 text-xs text-rose-500 font-bold py-2.5 px-2 text-center bg-rose-50 rounded-xl border border-rose-200">No quedan turnos disponibles para este servicio en esta fecha. Prueba otro día ✨</p>`;
         selectedTime = "";
+        updateSummaryDateTime();
         return;
       }
 
-      availableSlots.forEach((slot, index) => {
-        const isSelected = (index === 0);
-        if (isSelected) selectedTime = slot.timeLabel;
+      const stillValid = availableSlots.some(s => s.timeLabel === selectedTime);
+      if (!stillValid) {
+        selectedTime = availableSlots[0].timeLabel;
+      }
 
+      availableSlots.forEach((slot) => {
+        const isSelected = (slot.timeLabel === selectedTime);
         const btnClass = isSelected
           ? "time-slot-btn py-2 px-1 rounded-xl bg-[#b3006b] text-white flex flex-col items-center justify-center font-bold text-xs shadow-md cursor-pointer"
           : "time-slot-btn py-2 px-1 rounded-xl border border-pink-200 bg-pink-50/50 text-[#b3006b] flex flex-col items-center justify-center font-bold text-xs cursor-pointer hover:bg-pink-100";
@@ -1412,6 +2417,14 @@
           </button>
         `;
       });
+
+      updateSummaryDateTime();
+    }
+
+    function updateSummaryDateTime() {
+      const el = document.getElementById("summary-datetime-tag");
+      if (!el) return;
+      el.textContent = selectedTime ? `${selectedDate} • ${selectedTime}` : `${selectedDate} (Sin turno)`;
     }
 
     function formatMinutesTo12h(totalMin) {
@@ -1442,16 +2455,22 @@
       selectedTime = timeStr;
       document.querySelectorAll(".time-slot-btn").forEach(slot => slot.className = "time-slot-btn py-2 px-1 rounded-xl border border-pink-200 bg-pink-50/50 text-[#b3006b] flex flex-col items-center justify-center font-bold text-xs cursor-pointer hover:bg-pink-100");
       btn.className = "time-slot-btn py-2 px-1 rounded-xl bg-[#b3006b] text-white flex flex-col items-center justify-center font-bold text-xs shadow-md cursor-pointer";
+      updateSummaryDateTime();
     }
 
     function renderCalendar() {
       const grid = document.getElementById('calendar-days-grid');
       const title = document.getElementById('calendar-month-year-title');
+      const prevBtn = document.getElementById('btn-prev-month');
+      const nextBtn = document.getElementById('btn-next-month');
       if (!grid || !title) return;
 
       const info = monthYears[currentMonthIndex];
       title.textContent = info.name;
       grid.innerHTML = '';
+
+      if (prevBtn) prevBtn.disabled = currentMonthIndex <= 0;
+      if (nextBtn) nextBtn.disabled = currentMonthIndex >= monthYears.length - 1;
 
       const firstDay = new Date(info.year, info.month, 1).getDay();
       const offset = (firstDay === 0 ? 7 : firstDay) - 1;
@@ -1462,32 +2481,61 @@
       }
 
       for (let day = 1; day <= totalDays; day++) {
-        const dayDateStr = `${day} de ${info.name.substring(0, 3)}, ${info.year}`;
+        const dayDateStr = formatAppDate(info.year, info.month, day);
+        const past = isPastDate(info.year, info.month, day);
+        const today = isTodayDate(info.year, info.month, day);
         const blocked = isDayBlocked(dayDateStr);
         const isSelected = (day === selectedDayNum);
+        const full = !past && !blocked && getAvailableSlotsForDate(dayDateStr, currentService.durationMin, info.year, info.month, day).length === 0;
 
-        let btnClass = "cal-day-btn p-1.5 rounded-lg hover:bg-pink-100 text-slate-700 font-semibold cursor-pointer";
+        if (past) {
+          grid.innerHTML += `<button class="cal-day-btn p-1.5 rounded-lg text-slate-300 font-medium cursor-not-allowed opacity-50" disabled type="button">${day}</button>`;
+          continue;
+        }
+
+        let btnClass = "cal-day-btn relative p-1.5 rounded-lg hover:bg-pink-100 text-slate-700 font-semibold cursor-pointer transition-colors";
+        let indicatorDot = "";
+
         if (blocked) {
-          btnClass = "cal-day-btn p-1.5 rounded-lg bg-rose-100 text-rose-700 font-bold line-through cursor-pointer";
+          btnClass = "cal-day-btn is-blocked-day relative p-1.5 rounded-lg bg-rose-100 text-rose-700 font-bold line-through cursor-pointer";
+        } else if (full) {
+          indicatorDot = `<span class="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-amber-400"></span>`;
         }
+
+        if (today && !isSelected) {
+          btnClass += " ring-2 ring-[#b3006b]/60";
+        }
+
         if (isSelected) {
-          btnClass = "cal-day-btn p-1.5 rounded-lg bg-[#b3006b] text-white font-bold cursor-pointer";
+          btnClass = "cal-day-btn is-selected-day relative p-1.5 rounded-lg bg-[#b3006b] text-white font-bold cursor-pointer shadow-xs";
+          indicatorDot = "";
         }
-        grid.innerHTML += `<button class="${btnClass}" onclick="clickCalendarDay(${day})" type="button">${day}</button>`;
+
+        grid.innerHTML += `<button class="${btnClass}" onclick="clickCalendarDay(${day})" type="button">${day}${indicatorDot}</button>`;
       }
     }
 
     function navigateMonth(direction) {
-      currentMonthIndex += direction;
-      if (currentMonthIndex < 0) currentMonthIndex = 0;
-      if (currentMonthIndex >= monthYears.length) currentMonthIndex = monthYears.length - 1;
-      selectedDayNum = 1;
+      const nextIdx = currentMonthIndex + direction;
+      if (nextIdx < 0 || nextIdx >= monthYears.length) return;
+      currentMonthIndex = nextIdx;
+
+      const info = monthYears[currentMonthIndex];
+      const now = new Date();
+      if (info.year === now.getFullYear() && info.month === now.getMonth()) {
+        selectedDayNum = now.getDate();
+      } else {
+        selectedDayNum = 1;
+      }
+
       updateSelectedDateText();
       renderCalendar();
       calculateAvailableTimeSlots();
     }
 
     function clickCalendarDay(day) {
+      const info = monthYears[currentMonthIndex];
+      if (isPastDate(info.year, info.month, day)) return;
       selectedDayNum = day;
       updateSelectedDateText();
       renderCalendar();
@@ -1496,12 +2544,12 @@
 
     function updateSelectedDateText() {
       const info = monthYears[currentMonthIndex];
-      const shortMonth = info.name.substring(0, 3);
-      selectedDate = `${selectedDayNum} de ${shortMonth}, ${info.year}`;
+      selectedDate = formatAppDate(info.year, info.month, selectedDayNum);
       const disp = document.getElementById('display-selected-date');
       const head = document.getElementById('turnos-heading');
       if (disp) disp.textContent = selectedDate;
       if (head) head.textContent = `Horarios disponibles para ${selectedDate}:`;
+      updateSummaryDateTime();
     }
 
     function selectPaymentMethod(methodName, btn) {
@@ -1510,6 +2558,22 @@
       btn.className = "payment-btn py-2.5 px-2 rounded-xl border-2 border-[#b3006b] bg-pink-50/80 text-[#b3006b] flex flex-col items-center justify-center gap-1 active:scale-95 transition-all cursor-pointer font-bold";
       const tag = document.getElementById("summary-payment-tag");
       if (tag) tag.textContent = methodName;
+      updatePaymentHint();
+    }
+
+    function updatePaymentHint() {
+      const hint = document.getElementById("payment-method-hint");
+      if (!hint) return;
+      const totalUsd = currentService.price + modalityFee;
+      const totalBs = (totalUsd * TASA_BCV).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      if (selectedPayment === 'Pago Móvil') {
+        hint.textContent = `📱 Monto aprox. ${totalBs} Bs a tasa BCV. Los datos de Pago Móvil se coordinan por WhatsApp al confirmar tu cita.`;
+      } else if (selectedPayment === 'USDT (Binance)') {
+        hint.textContent = `🪙 Total: $${totalUsd.toFixed(2)} USDT. Los datos de Binance Pay se envían por WhatsApp al confirmar tu turno.`;
+      } else {
+        hint.textContent = `💵 Pagas $${totalUsd.toFixed(2)} en efectivo al finalizar tu servicio.`;
+      }
     }
 
     function updateSummary() {
@@ -1527,15 +2591,92 @@
       if (durationDisplay) durationDisplay.textContent = `${currentService.durationMin} min`;
       if (totalUsdDisplay) totalUsdDisplay.textContent = `$${totalUsd.toFixed(2)}`;
       if (totalBsDisplay) totalBsDisplay.textContent = `${totalBs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs`;
+      updateSummaryDateTime();
+    }
+
+    function highlightInvalidInput(el, message) {
+      showMiniNotification(message);
+      if (!el) return;
+      el.classList.add("border-rose-500", "ring-2", "ring-rose-200");
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.focus();
+      setTimeout(() => {
+        el.classList.remove("border-rose-500", "ring-2", "ring-rose-200");
+      }, 2400);
+    }
+
+    function openBookingSuccessModal(apt) {
+      const modal = document.getElementById("booking-success-modal");
+      if (!modal) return;
+      const bsTotal = (parseFloat(apt.total_usd || 0) * TASA_BCV).toLocaleString('es-VE', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+
+      document.getElementById("success-service").textContent = `${apt.service} (${apt.duration_min} min)`;
+      document.getElementById("success-datetime").textContent = apt.date;
+      document.getElementById("success-modality").textContent = apt.modality;
+      document.getElementById("success-payment").textContent = apt.payment;
+      document.getElementById("success-total-usd").textContent = `$${parseFloat(apt.total_usd || 0).toFixed(2)}`;
+      document.getElementById("success-total-bs").textContent = `${bsTotal} Bs`;
+
+      const gcalBtn = document.getElementById("btn-add-google-cal");
+      if (gcalBtn) gcalBtn.href = buildGoogleCalendarUrl(apt);
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeBookingSuccessModal(targetTab) {
+      const modal = document.getElementById("booking-success-modal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+      if (targetTab) {
+        switchTab(targetTab);
+      }
     }
 
     async function confirmAppointment() {
       if (!selectedTime) {
-        showMiniNotification('Por favor selecciona un horario disponible.');
+        const slotsBox = document.getElementById("time-slots-container");
+        if (slotsBox) slotsBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        showMiniNotification('Por favor selecciona una fecha y horario disponible.');
         return;
       }
 
-      await requestSystemNotifications(false);
+      const nombreEl = document.getElementById("inp-nombre");
+      const apellidoEl = document.getElementById("inp-apellido");
+      const phoneEl = document.getElementById("inp-phone");
+      const direccionEl = document.getElementById("inp-direccion");
+
+      const nombre = nombreEl ? nombreEl.value.trim() : "";
+      const apellido = apellidoEl ? apellidoEl.value.trim() : "";
+      const phone = phoneEl ? phoneEl.value.trim() : "";
+      const direccion = direccionEl ? direccionEl.value.trim() : "";
+
+      if (modalityFee > 0 && direccion.length < 5) {
+        highlightInvalidInput(direccionEl, 'Ingresa tu dirección para el servicio a domicilio.');
+        return;
+      }
+      if (nombre.length < 2) {
+        highlightInvalidInput(nombreEl, 'Por favor ingresa tu nombre.');
+        return;
+      }
+      if (apellido.length < 2) {
+        highlightInvalidInput(apellidoEl, 'Por favor ingresa tu apellido.');
+        return;
+      }
+      const phoneDigits = phone.replace(/\D/g, '');
+      if (phoneDigits.length < 10) {
+        highlightInvalidInput(phoneEl, 'Ingresa un número de WhatsApp válido (Ej: 0412-1234567).');
+        return;
+      }
+
+      if (isAdminAuthenticated) {
+        await requestSystemNotifications(false);
+      }
 
       const btn = document.getElementById("btn-confirmar-cita");
       const btnText = document.getElementById("btn-confirmar-text");
@@ -1544,19 +2685,18 @@
         btnText.innerHTML = `Procesando reserva... ⏳`;
       }
 
-      const nombre = document.getElementById("inp-nombre") ? document.getElementById("inp-nombre").value.trim() : "Cliente";
-      const apellido = document.getElementById("inp-apellido") ? document.getElementById("inp-apellido").value.trim() : "";
-      const phone = document.getElementById("inp-phone") ? document.getElementById("inp-phone").value.trim() : "";
-
       const totalUsd = currentService.price + modalityFee;
       const startMin = parse12hToMinutes(selectedTime);
+      const modalityPayload = modalityFee > 0
+        ? `A Domicilio (+$3.00) — ${direccion}`
+        : selectedModality;
 
       const newAppointment = {
         id: 'apt-' + Date.now(),
         cliente: `${nombre} ${apellido}`.trim(),
         phone: phone,
         service: currentService.name,
-        modality: selectedModality,
+        modality: modalityPayload,
         date: `${selectedDate}, ${selectedTime}`,
         raw_date_str: selectedDate,
         start_time_min: startMin,
@@ -1578,15 +2718,99 @@
       if (!error) {
         knownAppointmentIds.add(newAppointment.id);
         appointmentsDatabase.unshift(newAppointment);
-        updatePendingBadge();
-        showFloatingBookingAlert(`${newAppointment.cliente} — ${newAppointment.service}`);
-        triggerWebBookingNotification(newAppointment);
-        showMiniNotification(`¡Cita agendada para ${newAppointment.cliente}! Alertas activadas dentro y fuera del sitio.`);
-        setTimeout(() => switchTab('inicio'), 1200);
+        saveClientProfile(nombre, apellido, phone, direccion);
+        saveClientAppointmentSnapshot(newAppointment);
+        removeDesignFile();
+        renderCalendar();
+        calculateAvailableTimeSlots();
+        renderClientAppointmentsList();
+
+        if (isAdminAuthenticated) {
+          updatePendingBadge();
+          showFloatingBookingAlert(`${newAppointment.cliente} — ${newAppointment.service}`);
+          triggerWebBookingNotification(newAppointment);
+        }
+
+        openBookingSuccessModal(newAppointment);
       } else {
         console.error("Error al guardar en Supabase:", error);
         showMiniNotification(`Error: ${error.message || 'No se pudo registrar la cita en Supabase.'}`);
       }
+    }
+
+    function renderClientAppointmentsList() {
+      const container = document.getElementById("client-appointments-list");
+      if (!container) return;
+
+      const saved = getClientSavedAppointments();
+      if (saved.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl p-6 border border-pink-100 shadow-xs text-center space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-pink-50 text-[#b3006b] mx-auto flex items-center justify-center">
+              <span class="material-symbols-outlined text-[28px]">calendar_add_on</span>
+            </div>
+            <div class="space-y-1">
+              <h3 class="text-sm font-extrabold text-slate-900">Aún no tienes citas registradas</h3>
+              <p class="text-xs text-slate-500 leading-relaxed">Cuando reserves un turno desde este dispositivo, podrás seguir aquí su estado en tiempo real.</p>
+            </div>
+            <button type="button" onclick="switchTab('agenda')" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-[#b3006b] to-pink-600 text-white text-xs font-bold shadow-sm active:scale-95 transition-transform cursor-pointer">
+              Agendar mi primera cita 💅
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const liveById = new Map(appointmentsDatabase.map(a => [a.id, a]));
+      container.innerHTML = "";
+
+      saved.forEach(localApt => {
+        const liveApt = liveById.get(localApt.id);
+        const apt = liveApt || localApt;
+        const wasRemoved = initialAppointmentsLoaded && !liveApt;
+
+        const status = wasRemoved ? 'cancelada' : apt.status;
+        let statusPill = { text: "⏳ Pendiente de confirmación", cls: "bg-amber-100 text-amber-800" };
+        if (status === 'confirmada') statusPill = { text: "✅ Confirmada", cls: "bg-emerald-100 text-emerald-800" };
+        if (status === 'rechazada') statusPill = { text: "❌ Horario no disponible", cls: "bg-rose-100 text-rose-800" };
+        if (status === 'completada') statusPill = { text: "✨ Completada", cls: "bg-indigo-100 text-indigo-800" };
+        if (status === 'cancelada') statusPill = { text: "🗑️ Liberada / Cancelada", cls: "bg-slate-200 text-slate-700" };
+
+        const bsTotal = (parseFloat(apt.total_usd || 0) * TASA_BCV).toLocaleString('es-VE', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+
+        const gcalUrl = buildGoogleCalendarUrl(apt);
+
+        container.innerHTML += `
+          <div class="rounded-2xl bg-white border border-pink-100 p-4 shadow-xs space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full ${statusPill.cls} text-[11px] font-bold">${statusPill.text}</span>
+              <span class="text-[11px] font-bold text-slate-500">💳 ${escapeHtml(apt.payment || 'N/A')}</span>
+            </div>
+            <div>
+              <h3 class="font-bold text-sm text-slate-900">${escapeHtml(apt.service)} (${apt.duration_min || 60} min)</h3>
+              <p class="text-xs text-[#b3006b] font-bold mt-0.5">📅 ${escapeHtml(apt.date)}</p>
+              <p class="text-xs text-slate-600 mt-0.5">📍 ${escapeHtml(apt.modality || 'Estudio Caucagua Viamar')}</p>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-pink-50/60 border border-pink-100">
+              <span class="text-[11px] text-slate-500 font-semibold">Total Estimado</span>
+              <span class="text-sm font-extrabold text-[#b3006b]">$${parseFloat(apt.total_usd || 0).toFixed(2)} (${bsTotal} Bs)</span>
+            </div>
+            ${status === 'pendiente' || status === 'confirmada' ? `
+              <a href="${gcalUrl}" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-xl bg-pink-50 border border-pink-200 text-[#b3006b] text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-pink-100 active:scale-95 transition-all">
+                <span class="material-symbols-outlined text-[16px]">event</span> Guardar en Google Calendar
+              </a>
+            ` : ''}
+            ${status === 'rechazada' ? `
+              <button type="button" onclick="switchTab('agenda')" class="w-full py-2 px-3 rounded-xl bg-[#b3006b] text-white text-xs font-bold active:scale-95 transition-all cursor-pointer">
+                Elegir otro horario disponible
+              </button>
+            ` : ''}
+          </div>
+        `;
+      });
     }
 
     function updateAdminKPIs() {
@@ -1602,6 +2826,9 @@
       if (elPend) elPend.textContent = pendingCount;
       if (elIng) elIng.textContent = `$${totalIngresos.toFixed(2)}`;
       if (elBcv) elBcv.textContent = `${TASA_BCV.toFixed(2)} Bs`;
+      if (isAdminAuthenticated) {
+        syncAdminPushStatus();
+      }
       updatePendingBadge();
     }
 
@@ -1653,24 +2880,28 @@
         }
 
         const durationLabel = apt.service === 'Día Bloqueado' ? 'Día completo' : `${apt.duration_min || 60} min`;
+        const safeBsTotal = (parseFloat(apt.total_usd || 0) * TASA_BCV).toLocaleString('es-VE', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
 
         const cardHtml = `
           <div class="rounded-2xl bg-white border border-pink-100 p-4 shadow-xs flex flex-col gap-3 font-sans-alt">
             <div class="flex items-center justify-between">
-              <span class="px-2.5 py-1 rounded-full ${badgeColor} text-xs font-bold uppercase">✨ ${apt.status}</span>
-              <span class="text-xs text-slate-500 font-bold">💳 ${apt.payment || 'N/A'}</span>
+              <span class="px-2.5 py-1 rounded-full ${badgeColor} text-xs font-bold uppercase">✨ ${escapeHtml(apt.status)}</span>
+              <span class="text-xs text-slate-500 font-bold">💳 ${escapeHtml(apt.payment || 'N/A')}</span>
             </div>
             <div>
-              <h2 class="font-bold text-base text-slate-900">${apt.service} (${durationLabel})</h2>
-              <p class="text-xs text-[#b3006b] font-bold mt-0.5">📍 ${apt.modality || 'Estudio Caucagua Viamar'}</p>
-              <p class="text-xs text-slate-700 font-bold mt-0.5">📅 ${apt.date}</p>
-              <p class="text-xs text-slate-500 mt-0.5">👤 ${apt.cliente} - ${apt.phone}</p>
+              <h2 class="font-bold text-base text-slate-900">${escapeHtml(apt.service)} (${escapeHtml(durationLabel)})</h2>
+              <p class="text-xs text-[#b3006b] font-bold mt-0.5">📍 ${escapeHtml(apt.modality || 'Estudio Caucagua Viamar')}</p>
+              <p class="text-xs text-slate-700 font-bold mt-0.5">📅 ${escapeHtml(apt.date)}</p>
+              <p class="text-xs text-slate-500 mt-0.5">👤 ${escapeHtml(apt.cliente)} - ${escapeHtml(apt.phone)}</p>
               ${designButtonHtml}
             </div>
             <div class="flex items-center justify-between p-2.5 rounded-xl bg-pink-50/50 border border-pink-100">
               <div>
                 <span class="text-[11px] text-slate-500">Monto Total</span>
-                <p class="text-base font-extrabold text-[#b3006b]">$${parseFloat(apt.total_usd || 0).toFixed(2)} (${bsTotal} Bs)</p>
+                <p class="text-base font-extrabold text-[#b3006b]">$${parseFloat(apt.total_usd || 0).toFixed(2)} (${safeBsTotal} Bs)</p>
               </div>
             </div>
             <div class="flex flex-col gap-2 pt-1">
@@ -1689,7 +2920,7 @@
                   Marcar Completada ✅
                 </button>
               ` : ''}
-              <button class="py-2 px-3 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold active:scale-95 transition-transform cursor-pointer hover:bg-slate-200" onclick="deleteAppointment('${apt.id}')">
+              <button class="py-2 px-3 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold active:scale-95 transition-transform cursor-pointer hover:bg-slate-200" onclick="requestDeleteAppointment('${apt.id}')">
                 Eliminar Registro / Liberar Horario
               </button>
             </div>
@@ -1716,38 +2947,114 @@
       }
     }
 
-    async function deleteAppointment(id) {
-      const { error } = await _supabase.from('citas').delete().eq('id', id);
-      if (!error) {
-        showMiniNotification('Registro eliminado y horario liberado.');
-        await fetchAppointmentsFromSupabase();
+    function requestDeleteAppointment(id) {
+      const apt = appointmentsDatabase.find(a => a.id === id);
+      pendingDeleteId = id;
+      const summaryEl = document.getElementById("delete-confirm-summary");
+      if (summaryEl) {
+        summaryEl.textContent = apt
+          ? `${apt.service} — ${apt.cliente} (${apt.date})`
+          : "Registro seleccionado";
+      }
+      const modal = document.getElementById("delete-confirm-modal");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
       }
     }
 
-    function promptEditBcv() {
+    function closeDeleteConfirmModal() {
+      pendingDeleteId = null;
+      const modal = document.getElementById("delete-confirm-modal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    async function executeConfirmedDelete() {
+      if (!pendingDeleteId) return;
+      const idToDelete = pendingDeleteId;
+      closeDeleteConfirmModal();
+      const { error } = await _supabase.from('citas').delete().eq('id', idToDelete);
+      if (!error) {
+        showMiniNotification('Registro eliminado y horario liberado.');
+        await fetchAppointmentsFromSupabase();
+      } else {
+        showMiniNotification('Error al eliminar el registro en Supabase.');
+      }
+    }
+
+    function openEditBcvModal() {
       if (!isAdminAuthenticated) {
         showMiniNotification("Solo la administración puede ajustar la tasa BCV.");
         return;
       }
-      const input = prompt("Ingresa la nueva tasa oficial BCV:", TASA_BCV);
-      if (input && !isNaN(parseFloat(input))) {
-        TASA_BCV = parseFloat(input);
-        const tag = document.getElementById("global-bcv-tag");
-        if (tag) tag.textContent = `${TASA_BCV.toFixed(2)} Bs`;
-        updateSummary();
-        updateAdminKPIs();
-        showMiniNotification(`Tasa BCV actualizada a ${TASA_BCV.toFixed(2)} Bs.`);
+      const input = document.getElementById("inp-bcv-rate");
+      if (input) input.value = TASA_BCV.toFixed(2);
+      const modal = document.getElementById("edit-bcv-modal");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
       }
+    }
+
+    function closeEditBcvModal() {
+      const modal = document.getElementById("edit-bcv-modal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    function confirmEditBcv() {
+      const input = document.getElementById("inp-bcv-rate");
+      const val = input ? parseFloat(input.value) : NaN;
+      if (isNaN(val) || val <= 0) {
+        showMiniNotification("Ingresa una tasa BCV numérica válida.");
+        return;
+      }
+      TASA_BCV = val;
+      localStorage.setItem(MANUAL_BCV_KEY, String(val));
+      const tag = document.getElementById("global-bcv-tag");
+      if (tag) tag.textContent = `${TASA_BCV.toFixed(2)} Bs`;
+      updateSummary();
+      updatePaymentHint();
+      updateAdminKPIs();
+      renderAppointmentsList();
+      renderClientAppointmentsList();
+      closeEditBcvModal();
+      showMiniNotification(`Tasa BCV guardada en ${TASA_BCV.toFixed(2)} Bs.`);
+    }
+
+    async function resetAutoBcvRate() {
+      localStorage.removeItem(MANUAL_BCV_KEY);
+      closeEditBcvModal();
+      await obtenerTasaBCV(true);
+      renderAppointmentsList();
+      showMiniNotification(`Tasa automática restaurada: ${TASA_BCV.toFixed(2)} Bs.`);
+    }
+
+    function getTodayIsoString() {
+      const now = new Date();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      return `${now.getFullYear()}-${mm}-${dd}`;
+    }
+
+    function getSelectedIsoString() {
+      const info = monthYears[currentMonthIndex];
+      const mm = String(info.month + 1).padStart(2, '0');
+      const dd = String(selectedDayNum).padStart(2, '0');
+      return `${info.year}-${mm}-${dd}`;
     }
 
     function openBlockDayModal() {
       const modal = document.getElementById('block-day-modal');
       const input = document.getElementById('inp-block-day-date');
       if (input) {
-        const info = monthYears[currentMonthIndex];
-        const mm = String(info.month + 1).padStart(2, '0');
-        const dd = String(selectedDayNum).padStart(2, '0');
-        input.value = `${info.year}-${mm}-${dd}`;
+        input.min = getTodayIsoString();
+        input.value = getSelectedIsoString();
       }
       if (modal) {
         modal.classList.remove('hidden');
@@ -1765,10 +3072,9 @@
 
     function formatIsoDateToAppDate(isoDate) {
       const [yearStr, monthStr, dayStr] = isoDate.split('-');
-      const monthNamesShort = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
       const dayNum = parseInt(dayStr, 10);
       const monthIdx = parseInt(monthStr, 10) - 1;
-      return `${dayNum} de ${monthNamesShort[monthIdx]}, ${yearStr}`;
+      return `${dayNum} de ${MONTH_NAMES_SHORT[monthIdx]}, ${yearStr}`;
     }
 
     async function confirmBlockFullDay() {
@@ -1814,21 +3120,65 @@
       }
     }
 
-    async function promptBlockSchedule() {
-      const horaInicio = prompt("Ingresa la hora de inicio a bloquear (Ej: 02:30 PM):", "02:30 PM");
-      if (!horaInicio) return;
-      
-      const horaFin = prompt("Ingresa la hora de fin (Ej: 04:00 PM):", "04:00 PM");
-      if (!horaFin) return;
+    function populateBlockScheduleSelects() {
+      const startSel = document.getElementById("sel-block-start");
+      const endSel = document.getElementById("sel-block-end");
+      if (!startSel || !endSel) return;
 
-      const startMin = parse12hToMinutes(horaInicio);
-      const endMin = parse12hToMinutes(horaFin);
+      startSel.innerHTML = "";
+      endSel.innerHTML = "";
+      for (let m = 480; m <= 1050; m += 30) {
+        const label = formatMinutesTo12h(m);
+        startSel.innerHTML += `<option value="${m}" ${m === 870 ? 'selected' : ''}>${label}</option>`;
+      }
+      for (let m = 510; m <= 1080; m += 30) {
+        const label = formatMinutesTo12h(m);
+        endSel.innerHTML += `<option value="${m}" ${m === 960 ? 'selected' : ''}>${label}</option>`;
+      }
+    }
+
+    function openBlockScheduleModal() {
+      const modal = document.getElementById("block-schedule-modal");
+      const dateInput = document.getElementById("inp-block-sched-date");
+      if (dateInput) {
+        dateInput.min = getTodayIsoString();
+        dateInput.value = getSelectedIsoString();
+      }
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+    }
+
+    function closeBlockScheduleModal() {
+      const modal = document.getElementById("block-schedule-modal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    async function confirmBlockSchedule() {
+      const dateInput = document.getElementById("inp-block-sched-date");
+      const startSel = document.getElementById("sel-block-start");
+      const endSel = document.getElementById("sel-block-end");
+      if (!dateInput || !dateInput.value || !startSel || !endSel) {
+        showMiniNotification("Selecciona una fecha y horario válidos.");
+        return;
+      }
+
+      const startMin = parseInt(startSel.value, 10);
+      const endMin = parseInt(endSel.value, 10);
       const duration = endMin - startMin;
 
       if (duration <= 0) {
-        alert("La hora de fin debe ser posterior a la de inicio.");
+        showMiniNotification("La hora de fin debe ser posterior a la hora de inicio.");
         return;
       }
+
+      const targetDateStr = formatIsoDateToAppDate(dateInput.value);
+      const horaInicio = formatMinutesTo12h(startMin);
+      const horaFin = formatMinutesTo12h(endMin);
 
       const blockRecord = {
         id: 'block-' + Date.now(),
@@ -1836,8 +3186,8 @@
         phone: 'N/A',
         service: 'Horario Bloqueado',
         modality: 'Estudio Caucagua Viamar',
-        date: `${selectedDate}, ${horaInicio} - ${horaFin}`,
-        raw_date_str: selectedDate,
+        date: `${targetDateStr}, ${horaInicio} - ${horaFin}`,
+        raw_date_str: targetDateStr,
         start_time_min: startMin,
         duration_min: duration,
         payment: 'N/A',
@@ -1850,7 +3200,8 @@
       const { error } = await _supabase.from('citas').insert([blockRecord]);
 
       if (!error) {
-        showMiniNotification(`Horario bloqueado exitosamente: ${horaInicio} a ${horaFin}`);
+        closeBlockScheduleModal();
+        showMiniNotification(`Horario bloqueado: ${targetDateStr} (${horaInicio} - ${horaFin})`);
         await fetchAppointmentsFromSupabase();
       } else {
         showMiniNotification('Error al guardar el bloqueo en Supabase.');
