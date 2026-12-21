@@ -126,21 +126,27 @@
       pointer-events: auto;
       width: 100%;
       max-width: 380px;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1.5px solid rgba(179, 0, 107, 0.22);
+      background: linear-gradient(135deg, rgba(255, 240, 248, 0.96), rgba(255, 255, 255, 0.96));
+      border: 1.5px solid rgba(179, 0, 107, 0.34);
       border-radius: 9999px;
-      box-shadow: 0 10px 28px rgba(34, 24, 37, 0.14), 0 2px 6px rgba(179, 0, 107, 0.08);
+      box-shadow: 0 10px 28px rgba(179, 0, 107, 0.18), 0 2px 8px rgba(179, 0, 107, 0.10);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      padding: 4px 10px;
-      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      padding: 4px 8px;
+      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .ig-nav-icon {
       font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 24;
       transition: transform 0.16s ease, font-variation-settings 0.16s ease, color 0.16s ease;
     }
+    .nav-tab-btn {
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .nav-tab-btn.is-active {
+      background-color: rgba(179, 0, 107, 0.11);
+    }
     .nav-tab-btn .nav-text {
-      color: #64748b;
+      color: #7a5c6c;
       font-weight: 500;
       transition: color 0.16s ease, font-weight 0.16s ease;
     }
@@ -154,7 +160,7 @@
       font-weight: 700;
     }
     .nav-tab-btn:not(.is-active) .ig-nav-icon {
-      color: #64748b;
+      color: #7a5c6c;
     }
 
     body.dark-mode {
@@ -164,17 +170,28 @@
       color: #f3e8f6 !important;
     }
     body.dark-mode .ig-bottom-nav {
-      background: rgba(24, 24, 28, 0.94) !important;
-      border: 1.5px solid rgba(255, 255, 255, 0.16) !important;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55) !important;
+      background: linear-gradient(135deg, rgba(54, 16, 48, 0.95), rgba(28, 12, 32, 0.96)) !important;
+      border: 1.5px solid rgba(255, 121, 189, 0.45) !important;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.62), 0 0 22px rgba(219, 27, 134, 0.28) !important;
+    }
+    body.dark-mode .nav-tab-btn.is-active {
+      background-color: rgba(219, 27, 134, 0.26) !important;
     }
     body.dark-mode .nav-tab-btn.is-active .ig-nav-icon,
     body.dark-mode .nav-tab-btn.is-active .nav-text {
-      color: #ffffff !important;
+      color: #ff79bd !important;
     }
     body.dark-mode .nav-tab-btn:not(.is-active) .ig-nav-icon,
     body.dark-mode .nav-tab-btn:not(.is-active) .nav-text {
-      color: #9ca3af !important;
+      color: #cfa8cf !important;
+    }
+    body.dark-mode #global-bcv-tag {
+      color: #ff8ac8 !important;
+    }
+    body.dark-mode .modality-btn.border-2,
+    body.dark-mode .payment-btn.border-2 {
+      color: #ff8ac8 !important;
+      border-color: #ec4899 !important;
     }
     body.dark-mode .bg-white,
     body.dark-mode .bg-white\/95,
@@ -262,6 +279,20 @@
       border-color: #1e523e !important;
       color: #6ee7b7 !important;
     }
+    body.dark-mode .bg-slate-200 {
+      background-color: #38253d !important;
+      color: #f3e8f6 !important;
+    }
+    body.dark-mode .text-\[\#b3006b\] {
+      color: #ff79bd !important;
+    }
+    body.dark-mode .text-\[\#b3006b\]\/80,
+    body.dark-mode .text-pink-700 {
+      color: #f9a8d4 !important;
+    }
+    body.dark-mode .text-emerald-600 {
+      color: #34d399 !important;
+    }
     body.dark-mode .cal-day-btn:not(.is-selected-day):not(.is-blocked-day):not(:disabled):hover {
       background-color: #3f1d3b !important;
     }
@@ -322,18 +353,14 @@
         </button>
       </div>
 
-      <div class="relative flex-1 overflow-auto p-4 flex items-center justify-center bg-black/50 select-none min-h-[300px]" id="modal-media-scroll-box">
-        <img id="modal-img-preview" src="" alt="Diseño Ampliado" class="max-w-full max-h-[70vh] object-contain transition-transform duration-200 cursor-zoom-in origin-center" onclick="toggleImageZoom(this)"/>
-        <video id="modal-video-preview" controls class="hidden max-w-full max-h-[70vh] object-contain"></video>
+      <div class="relative flex-1 overflow-hidden p-4 flex items-center justify-center bg-black/50 select-none min-h-[300px]" id="modal-media-scroll-box" style="touch-action: none;">
+        <img id="modal-img-preview" src="" alt="Diseño Ampliado" draggable="false" class="max-w-full max-h-[72vh] object-contain origin-center select-none" style="will-change: transform;"/>
+        <video id="modal-video-preview" controls class="hidden max-w-full max-h-[72vh] object-contain"></video>
       </div>
 
-      <div id="design-modal-zoom-bar" class="flex items-center justify-between px-4 py-3 bg-slate-950 border-t border-slate-800 text-xs text-slate-400">
-        <span>Toca la imagen o usa los botones para hacer zoom</span>
-        <div class="flex items-center gap-2 shrink-0">
-          <button type="button" onclick="adjustZoom(-0.25)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold cursor-pointer">- Zoom</button>
-          <button type="button" onclick="resetZoom()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold cursor-pointer">100%</button>
-          <button type="button" onclick="adjustZoom(0.25)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold cursor-pointer">+ Zoom</button>
-        </div>
+      <div id="design-modal-zoom-bar" class="flex items-center justify-center gap-1.5 px-4 py-2.5 bg-slate-950 border-t border-slate-800 text-[11px] text-pink-200/80 font-sans-alt">
+        <span class="material-symbols-outlined text-[15px] text-[#ff79bd]">pinch</span>
+        <span>Pellizca con 2 dedos o doble toque para hacer zoom</span>
       </div>
     </div>
   </div>
@@ -1069,7 +1096,7 @@
             </div>
           </div>
 
-          <div class="flex items-center gap-1 overflow-x-auto pt-1 pb-1" id="filter-buttons-container">
+          <div class="flex flex-wrap items-center gap-1.5 pt-1" id="filter-buttons-container">
             <button onclick="setAppointmentsFilter('todas', this)" class="filter-btn px-3 py-1 rounded-full text-xs font-bold bg-[#b3006b] text-white shrink-0 cursor-pointer">Todas</button>
             <button onclick="setAppointmentsFilter('pendiente', this)" class="filter-btn px-3 py-1 rounded-full text-xs font-bold bg-pink-50 text-slate-600 border border-pink-200 shrink-0 cursor-pointer">Pendientes</button>
             <button onclick="setAppointmentsFilter('confirmada', this)" class="filter-btn px-3 py-1 rounded-full text-xs font-bold bg-pink-50 text-slate-600 border border-pink-200 shrink-0 cursor-pointer">Confirmadas</button>
@@ -1565,9 +1592,11 @@
         }
         return true;
       } catch (err) {
-        console.error('[WebPush] Error suscribiendo dispositivo:', err);
         if (manualClick) {
+          console.error('[WebPush] Error suscribiendo dispositivo:', err);
           showMiniNotification(`No se pudo activar Push: ${err.message || 'error del navegador'}`);
+        } else {
+          console.warn('[WebPush] Suscripción automática no disponible en este navegador:', err && err.message ? err.message : err);
         }
         await syncAdminPushStatus();
         return false;
@@ -1662,6 +1691,7 @@
 
       loadClientProfile();
       populateBlockScheduleSelects();
+      initPinchZoomGestures();
       syncAdminUI();
       obtenerTasaBCV();
       syncMaintenanceUI();
@@ -1791,17 +1821,192 @@
       input.value = value;
     }
 
+    let zoomPanX = 0;
+    let zoomPanY = 0;
+    let pinchStartDist = 0;
+    let pinchStartScale = 1.0;
+    let pinchStartMidX = 0;
+    let pinchStartMidY = 0;
+    let pinchStartPanX = 0;
+    let pinchStartPanY = 0;
+    let isPanningImage = false;
+    let panStartX = 0;
+    let panStartY = 0;
+    let lastTapTime = 0;
+    let pinchGesturesBound = false;
+
+    function clampZoomPan() {
+      const img = document.getElementById('modal-img-preview');
+      if (!img || currentScale <= 1.01) {
+        zoomPanX = 0;
+        zoomPanY = 0;
+        return;
+      }
+      const maxX = Math.max(80, (img.clientWidth * (currentScale - 1)) / 2 + 40);
+      const maxY = Math.max(80, (img.clientHeight * (currentScale - 1)) / 2 + 40);
+      zoomPanX = Math.max(-maxX, Math.min(maxX, zoomPanX));
+      zoomPanY = Math.max(-maxY, Math.min(maxY, zoomPanY));
+    }
+
+    function applyImageTransform(animate = false) {
+      const img = document.getElementById('modal-img-preview');
+      if (!img) return;
+      clampZoomPan();
+      img.style.transition = animate ? 'transform 0.2s ease-out' : 'none';
+      img.style.transform = `translate3d(${zoomPanX}px, ${zoomPanY}px, 0) scale(${currentScale})`;
+      img.style.cursor = currentScale > 1.05 ? 'grab' : 'zoom-in';
+    }
+
+    function resetZoom(animate = false) {
+      currentScale = 1.0;
+      zoomPanX = 0;
+      zoomPanY = 0;
+      applyImageTransform(animate);
+    }
+
+    function initPinchZoomGestures() {
+      if (pinchGesturesBound) return;
+      const box = document.getElementById('modal-media-scroll-box');
+      const img = document.getElementById('modal-img-preview');
+      if (!box || !img) return;
+      pinchGesturesBound = true;
+
+      const getTouchDist = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+
+      box.addEventListener('touchstart', (e) => {
+        if (img.classList.contains('hidden')) return;
+
+        if (e.touches.length === 2) {
+          e.preventDefault();
+          isPanningImage = false;
+          pinchStartDist = getTouchDist(e.touches[0], e.touches[1]);
+          pinchStartScale = currentScale;
+          pinchStartMidX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+          pinchStartMidY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+          pinchStartPanX = zoomPanX;
+          pinchStartPanY = zoomPanY;
+        } else if (e.touches.length === 1) {
+          const now = Date.now();
+          if (now - lastTapTime < 280) {
+            e.preventDefault();
+            lastTapTime = 0;
+            if (currentScale > 1.1) {
+              resetZoom(true);
+            } else {
+              currentScale = 2.2;
+              zoomPanX = 0;
+              zoomPanY = 0;
+              applyImageTransform(true);
+            }
+            return;
+          }
+          lastTapTime = now;
+
+          if (currentScale > 1.05) {
+            e.preventDefault();
+            isPanningImage = true;
+            panStartX = e.touches[0].clientX - zoomPanX;
+            panStartY = e.touches[0].clientY - zoomPanY;
+          }
+        }
+      }, { passive: false });
+
+      box.addEventListener('touchmove', (e) => {
+        if (img.classList.contains('hidden')) return;
+
+        if (e.touches.length === 2 && pinchStartDist > 0) {
+          e.preventDefault();
+          const newDist = getTouchDist(e.touches[0], e.touches[1]);
+          const nextScale = Math.max(1.0, Math.min(4.0, pinchStartScale * (newDist / pinchStartDist)));
+          const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+          const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+          currentScale = nextScale;
+          if (currentScale <= 1.02) {
+            zoomPanX = 0;
+            zoomPanY = 0;
+          } else {
+            zoomPanX = pinchStartPanX + (midX - pinchStartMidX);
+            zoomPanY = pinchStartPanY + (midY - pinchStartMidY);
+          }
+          applyImageTransform(false);
+        } else if (e.touches.length === 1 && isPanningImage && currentScale > 1.05) {
+          e.preventDefault();
+          zoomPanX = e.touches[0].clientX - panStartX;
+          zoomPanY = e.touches[0].clientY - panStartY;
+          applyImageTransform(false);
+        }
+      }, { passive: false });
+
+      box.addEventListener('touchend', (e) => {
+        if (e.touches.length < 2) {
+          pinchStartDist = 0;
+        }
+        if (e.touches.length === 0) {
+          isPanningImage = false;
+          if (currentScale < 1.05) {
+            resetZoom(true);
+          }
+        }
+      });
+
+      // Soporte fluido también en escritorio (rueda + arrastrar + doble clic)
+      box.addEventListener('wheel', (e) => {
+        if (img.classList.contains('hidden')) return;
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.25 : -0.25;
+        currentScale = Math.max(1.0, Math.min(4.0, currentScale + delta));
+        if (currentScale <= 1.02) {
+          zoomPanX = 0;
+          zoomPanY = 0;
+        }
+        applyImageTransform(false);
+      }, { passive: false });
+
+      box.addEventListener('mousedown', (e) => {
+        if (img.classList.contains('hidden') || currentScale <= 1.05) return;
+        e.preventDefault();
+        isPanningImage = true;
+        panStartX = e.clientX - zoomPanX;
+        panStartY = e.clientY - zoomPanY;
+        img.style.cursor = 'grabbing';
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isPanningImage) return;
+        zoomPanX = e.clientX - panStartX;
+        zoomPanY = e.clientY - panStartY;
+        applyImageTransform(false);
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (!isPanningImage) return;
+        isPanningImage = false;
+        applyImageTransform(false);
+      });
+
+      img.addEventListener('dblclick', () => {
+        if (currentScale > 1.1) {
+          resetZoom(true);
+        } else {
+          currentScale = 2.2;
+          zoomPanX = 0;
+          zoomPanY = 0;
+          applyImageTransform(true);
+        }
+      });
+    }
+
     function openDesignModal(fileUrl, fileType, customTitle) {
       const modal = document.getElementById('design-modal');
       const imgPreview = document.getElementById('modal-img-preview');
       const videoPreview = document.getElementById('modal-video-preview');
       const titleEl = document.getElementById('design-modal-title');
       const zoomBar = document.getElementById('design-modal-zoom-bar');
+      const scrollBox = document.getElementById('modal-media-scroll-box');
       
       if (!modal || !imgPreview || !videoPreview) return;
 
-      currentScale = 1.0;
-      imgPreview.style.transform = `scale(${currentScale})`;
+      resetZoom(false);
       if (titleEl) titleEl.textContent = customTitle || "Diseño de Referencia";
 
       if (fileType === 'image' || (!fileType && !fileUrl.endsWith('.mp4'))) {
@@ -1809,6 +2014,7 @@
         imgPreview.classList.remove('hidden');
         videoPreview.classList.add('hidden');
         if (zoomBar) zoomBar.classList.remove('hidden');
+        if (scrollBox) scrollBox.style.touchAction = 'none';
         videoPreview.pause();
         videoPreview.src = "";
       } else {
@@ -1816,6 +2022,7 @@
         videoPreview.classList.remove('hidden');
         imgPreview.classList.add('hidden');
         if (zoomBar) zoomBar.classList.add('hidden');
+        if (scrollBox) scrollBox.style.touchAction = 'auto';
         imgPreview.src = "";
       }
 
@@ -1827,29 +2034,11 @@
       const modal = document.getElementById('design-modal');
       const videoPreview = document.getElementById('modal-video-preview');
       if (videoPreview) videoPreview.pause();
+      resetZoom(false);
       if (modal) {
         modal.classList.add('hidden');
         modal.classList.remove('flex');
       }
-    }
-
-    function toggleImageZoom(imgElement) {
-      const target = imgElement || document.getElementById('modal-img-preview');
-      if (!target) return;
-      currentScale = currentScale === 1.0 ? 1.8 : (currentScale === 1.8 ? 2.6 : 1.0);
-      target.style.transform = `scale(${currentScale})`;
-    }
-
-    function adjustZoom(delta) {
-      currentScale = Math.max(1.0, Math.min(3.5, currentScale + delta));
-      const imgPreview = document.getElementById('modal-img-preview');
-      if (imgPreview) imgPreview.style.transform = `scale(${currentScale})`;
-    }
-
-    function resetZoom() {
-      currentScale = 1.0;
-      const imgPreview = document.getElementById('modal-img-preview');
-      if (imgPreview) imgPreview.style.transform = `scale(${currentScale})`;
     }
 
     function handleDesignFileSelect(input) {
